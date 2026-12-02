@@ -20,7 +20,7 @@
   <style>
     :root {
       /* =========================================================
-         DARK MODE: CYBER HUD & NEON GLASS (Matches image_af7746)
+         DARK MODE: CYBER HUD & NEON GLASS
          ========================================================= */
       --bg-main: #070a10;
       --bg-gradient: radial-gradient(circle at 15% 15%, rgba(0, 245, 212, 0.08) 0%, transparent 45%),
@@ -34,7 +34,6 @@
       --glass-border: 1px solid rgba(56, 189, 248, 0.22);
       --glass-shadow: 0 0 24px rgba(0, 245, 212, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.12);
       --glass-blur: blur(26px) saturate(190%);
-      --hud-bracket-color: rgba(0, 245, 212, 0.55);
 
       --menu-bg: rgba(10, 14, 23, 0.96);
       --input-bg: rgba(255, 255, 255, 0.05);
@@ -65,7 +64,7 @@
     }
 
     /* =========================================================
-       LIGHT MODE: IRIDESCENT FROSTED GLASS (Matches image_af770c)
+       LIGHT MODE: IRIDESCENT FROSTED GLASS
        ========================================================= */
     html.light-mode,
     body.light-mode {
@@ -82,7 +81,6 @@
       --glass-border: 1px solid rgba(255, 255, 255, 0.85);
       --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
       --glass-blur: blur(28px) saturate(190%);
-      --hud-bracket-color: transparent;
 
       --menu-bg: rgba(255, 255, 255, 0.95);
       --input-bg: rgba(15, 23, 42, 0.05);
@@ -135,7 +133,7 @@
     }
 
     /* =========================================================
-       CARD & HUD GLASS ARCHITECTURE
+       CARD & GLASS ARCHITECTURE (CLEAN BORDERS, NO BRACKETS)
        ========================================================= */
     .liquid-glass {
       position: relative;
@@ -148,24 +146,6 @@
       color: var(--text-main);
       transition: border-color 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-
-    /* Cyber HUD Corner Brackets (Active in Dark Mode) */
-    .hud-frame {
-      position: relative;
-    }
-    .hud-corner {
-      position: absolute;
-      width: 10px;
-      height: 10px;
-      border-color: var(--hud-bracket-color);
-      border-style: solid;
-      pointer-events: none;
-      z-index: 5;
-    }
-    .hud-tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
-    .hud-tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
-    .hud-bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
-    .hud-br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
 
     .liquid-pill { border-radius: var(--radius-pill) !important; }
 
@@ -200,7 +180,6 @@
     }
     .menu-btn:active, button.icon-btn:active { transform: scale(0.94); }
 
-    /* Active Cyan Glow on Theme Toggle Button in Dark Mode */
     html:not(.light-mode) #themeToggleBtn {
       border-color: rgba(0, 245, 212, 0.55);
       box-shadow: 0 0 14px rgba(0, 245, 212, 0.25), inset 0 0 8px rgba(0, 245, 212, 0.12);
@@ -415,7 +394,6 @@
       justify-content: center;
     }
 
-    /* Earning Card Neon Top/Bottom Edge Glow in Dark Mode */
     html:not(.light-mode) #mainEarningCard {
       border-color: rgba(0, 245, 212, 0.45);
       box-shadow: 0 0 22px rgba(0, 245, 212, 0.14), inset 0 1px 0 rgba(0, 245, 212, 0.4);
@@ -666,7 +644,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* Picked vs Non-Picked 2-Column Numeric Breakdown */
+    /* Picked vs Non-Picked 2-Column Numeric Breakdown (TEUs-based) */
     .pickup-minimal-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -1129,9 +1107,7 @@
   <!-- SECTION 1: SUMMARY KPIs (BOOKINGS WITH CONCENTRIC RING + EARNING) -->
   <div class="section-kicker">SUMMARY KPIs</div>
   <div class="card-row-2">
-    <div class="stat-card liquid-glass hud-frame">
-      <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
-      <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
+    <div class="stat-card liquid-glass">
       <div class="bookings-card-inner">
         <div class="bookings-left">
           <div class="label">BOOKINGS</div>
@@ -1153,9 +1129,7 @@
       </div>
     </div>
 
-    <div class="stat-card liquid-glass swipe-container hud-frame" id="mainEarningCard">
-      <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
-      <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
+    <div class="stat-card liquid-glass swipe-container" id="mainEarningCard">
       <div class="swipe-wrapper">
         <div class="swipe-panel">
           <div class="label-row"><div class="label">EARNING</div><div id="trendProfit"></div></div>
@@ -1179,10 +1153,7 @@
   </div>
 
   <!-- SECTION 2: UNIFIED CONTAINER MIX CARD -->
-  <div class="stat-card liquid-glass mix-card hud-frame">
-    <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
-    <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
-
+  <div class="stat-card liquid-glass mix-card">
     <div class="mix-header">
       <span class="mix-title" id="mixHeaderTitle">CONTAINER MIX</span>
       <span class="mix-header-right" id="mixHeaderTeus">-- TEUs</span>
@@ -1226,18 +1197,15 @@
     </div>
   </div>
 
-  <!-- SECTION 3: CONTAINER STATUS (RINGS + SPLIT BAR + PICKED/NON-PICKED + TABLE) -->
-  <div class="stat-card liquid-glass status-card hud-frame">
-    <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
-    <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
-
+  <!-- SECTION 3: CONTAINER STATUS (TEU-BASED RINGS, SPLIT BAR & BREAKDOWN) -->
+  <div class="stat-card liquid-glass status-card">
     <div class="label-row" style="padding: 0 2px;">
       <div class="label">CONTAINER STATUS</div>
       <div class="label" style="color: var(--purple); font-weight: 700; letter-spacing: 0.4px; font-variant-numeric: tabular-nums;" id="unpickedTotalCount">0 TEUs (0*20 &amp; 0*40hc)</div>
     </div>
 
     <div class="status-visual-box">
-      <!-- Radial Rings & Dual-Color Split Bar -->
+      <!-- Radial Rings & Dual-Color Split Bar (Calculated by TEUs) -->
       <div class="status-rings-row">
         <div class="pct-ring-wrap">
           <svg viewBox="0 0 48 48" width="48" height="48">
@@ -1267,7 +1235,7 @@
         </div>
       </div>
 
-      <!-- 20GP / 40HC / SPL / TOTAL Breakdown -->
+      <!-- 20GP / 40HC / SPL / TEUs Breakdown -->
       <div class="pickup-minimal-bar">
         <div class="pickup-minimal-col">
           <div class="pickup-minimal-top">
@@ -1290,7 +1258,7 @@
               <span class="pm-val" style="color: var(--pink);" id="pickedSplVal">0</span>
             </div>
             <div class="pm-stat">
-              <span class="pm-lbl">TOTAL</span>
+              <span class="pm-lbl">TEUs</span>
               <span class="pm-val" style="color: var(--green);" id="pickedTotalVal">0</span>
             </div>
           </div>
@@ -1317,7 +1285,7 @@
               <span class="pm-val" style="color: var(--pink);" id="unpickedSplVal">0</span>
             </div>
             <div class="pm-stat">
-              <span class="pm-lbl">TOTAL</span>
+              <span class="pm-lbl">TEUs</span>
               <span class="pm-val" style="color: var(--orange);" id="unpickedTotalBoxVal">0</span>
             </div>
           </div>
@@ -1349,9 +1317,7 @@
   </div>
 
   <!-- MONTHLY TRENDS CHART -->
-  <div id="summaryChartContainer" class="chart-container liquid-glass hud-frame">
-    <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
-    <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
+  <div id="summaryChartContainer" class="chart-container liquid-glass">
     <div class="chart-header">
       <div class="chart-title">Monthly Trends</div>
       <select id="chartMetricSelect" class="filter-select liquid-glass liquid-pill mini-select" onchange="window.renderLineChart()">
@@ -1383,10 +1349,7 @@
     </div>
   </div>
 
-  <div class="stat-card liquid-glass agg-card hud-frame">
-    <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
-    <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
-
+  <div class="stat-card liquid-glass agg-card">
     <div class="agg-header">
       <span class="agg-title" id="colHeaderName">BOOKINGS BY CUSTOMER</span>
       <span class="agg-badge" id="aggTotalBadge">0 BOOKINGS</span>
@@ -1620,817 +1583,4 @@
             const teus = window.parseNum(r[teuIdx], 0);
             const margin = window.parseNum(r[marginIdx], 0);
 
-            const vslName = vslIdx !== -1 ? String(r[vslIdx] || "UNKNOWN").trim().toUpperCase() : "UNKNOWN";
-            const custTypeStr = custTypeIdx !== -1 ? String(r[custTypeIdx] || "UNKNOWN").trim().toUpperCase() : "UNKNOWN";
-
-            let pickupStatus = "PICKED";
-            if (allotIdx !== -1 && pickIdx !== -1) {
-                const isAllotted = window.isTruthy(r[allotIdx]);
-                const isPicked = window.isTruthy(r[pickIdx]);
-
-                if (isAllotted && isPicked) {
-                    pickupStatus = "PICKED";
-                } else if (isAllotted && !isPicked) {
-                    pickupStatus = "ALLOTTED BUT NOT PICKED";
-                } else if (!isAllotted && !isPicked) {
-                    pickupStatus = "NOT PICKED";
-                } else if (!isAllotted && isPicked) {
-                    pickupStatus = "PICKED";
-                }
-            }
-
-            let deducedEqp = "MIXED";
-            if (gp20 > 0 && hq40 === 0 && spl === 0) deducedEqp = "20GP";
-            else if (hq40 > 0 && gp20 === 0 && spl === 0) deducedEqp = "40HQ";
-            else if (spl > 0 && gp20 === 0 && hq40 === 0) deducedEqp = "SPL";
-
-            normalizedRows.push({
-              booking: bookingVal,
-              vsl: vslName,
-              party: partyVal.toUpperCase(),
-              gp20: gp20,
-              hq40: hq40,
-              spl: spl,
-              cntrs: cntrs,
-              teus: teus,
-              pod: podIdx !== -1 ? String(r[podIdx] || "UNKNOWN").trim().toUpperCase() : "UNKNOWN",
-              custType: custTypeStr,
-              eqpType: deducedEqp,
-              margin: margin,
-              pickupStatus: pickupStatus,
-              month: window.normalizeMonthName(sheetName)
-            });
-          }
-
-          if (normalizedRows.length > 0) {
-            const mKey = window.normalizeMonthName(sheetName);
-            if (!newDataByMonth[mKey]) newDataByMonth[mKey] = [];
-            newDataByMonth[mKey] = newDataByMonth[mKey].concat(normalizedRows);
-          }
-        });
-
-        dataByMonth = newDataByMonth;
-        window.populateFilterDropdowns();
-        window.buildGlobalSearchIndex();
-        window.applyGlobalFilters();
-
-        if(!isAuto) {
-          const now = new Date();
-          statusEl.textContent = `Updated: ${now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-        }
-      } catch (err) {
-        console.error(err);
-        if(!isAuto) statusEl.textContent = err.message || "Error fetching data";
-        document.getElementById("unpickedListBody").innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--red); padding: 20px;">Data Error: ${err.message}</td></tr>`;
-      } finally {
-        isFetching = false;
-        fetchTimeout = setTimeout(() => {
-          if (!document.hidden) window.fetchMasterSheet(true);
-        }, 3000);
-      }
-    };
-
-    window.updateInrUI = function() {
-      let arrowHtml = '';
-      let colorClass = 'rate-neutral';
-
-      if (liveUsdToInrRate > previousUsdToInrRate) {
-        arrowHtml = svgUp;
-        colorClass = 'rate-up';
-      } else if (liveUsdToInrRate < previousUsdToInrRate) {
-        arrowHtml = svgDown;
-        colorClass = 'rate-down';
-      }
-
-      const rateText = `<span class="rate-val ${colorClass}">${liveUsdToInrRate.toFixed(2)} ${arrowHtml}</span>`;
-
-      const mainDisp = document.getElementById("mainExchangeRateDisp");
-      if(mainDisp && mainDisp.innerHTML !== rateText) mainDisp.innerHTML = rateText;
-
-      const detDisp = document.getElementById("detExchangeRateDisp");
-      if(detDisp && detDisp.innerHTML !== rateText) detDisp.innerHTML = rateText;
-
-      if (globalCurCntrs > 0) {
-        const yieldPerCntr = Math.round(globalCurMargin / globalCurCntrs);
-        document.getElementById("statMarginInr").textContent = "₹" + Math.round(globalCurMargin * liveUsdToInrRate).toLocaleString('en-IN');
-        document.getElementById("statYieldInr").textContent = `YIELD: ₹${Math.round(yieldPerCntr * liveUsdToInrRate).toLocaleString('en-IN')} / CNTR`;
-      }
-      if (globalDetCntrs > 0) {
-        const detYield = Math.round(globalDetMargin / globalDetCntrs);
-        document.getElementById("detProfitInr").textContent = "₹" + Math.round(globalDetMargin * liveUsdToInrRate).toLocaleString('en-IN');
-        document.getElementById("detYieldInr").textContent = `YIELD: ₹${Math.round(detYield * liveUsdToInrRate).toLocaleString('en-IN')} / CNTR`;
-      }
-    };
-    setInterval(window.updateInrUI, 100);
-
-    window.toggleTitleMenu = function() {
-      const wrapper = document.querySelector(".title-dropdown-wrapper");
-      const menu = document.getElementById("titleDropdownMenu");
-      wrapper.classList.toggle("active");
-      menu.classList.toggle("active");
-    };
-
-    window.selectTitleMonth = function(monthValue, monthLabel, event) {
-      if(event) { event.stopPropagation(); }
-      const wrapper = document.querySelector(".title-dropdown-wrapper");
-      const menu = document.getElementById("titleDropdownMenu");
-      wrapper.querySelector("h1").textContent = monthLabel;
-      wrapper.classList.remove("active");
-      menu.classList.remove("active");
-      const options = menu.querySelectorAll(".title-option");
-      options.forEach(opt => opt.classList.remove("selected"));
-      event.target.classList.add("selected");
-      activeMonth = monthValue;
-      window.applyGlobalFilters(true);
-    };
-
-    window.toggleSidebar = function() {
-      const sidebar = document.getElementById("sidebar");
-      const overlay = document.getElementById("overlay");
-      sidebar.classList.toggle("active");
-      overlay.classList.toggle("active");
-      if(!sidebar.classList.contains("active")) {
-        document.querySelectorAll(".custom-dropdown-menu").forEach(menu => menu.classList.remove("active"));
-      }
-    };
-
-    window.toggleGlobalSearch = function() {
-      const searchOverlay = document.getElementById("globalSearchOverlay");
-      searchOverlay.classList.toggle("active");
-      if(searchOverlay.classList.contains("active")) {
-        document.getElementById("mainSearchInput").value = "";
-        document.getElementById("mainSearchClearBtn").style.display = "none";
-        const resultsDiv = document.getElementById("globalSearchResults");
-        resultsDiv.innerHTML = "";
-        resultsDiv.style.display = "none";
-        setTimeout(() => document.getElementById("mainSearchInput").focus(), 100);
-      }
-    };
-
-    window.closeGlobalSearch = function(e) {
-      if (e.target.id === "globalSearchOverlay") {
-        window.toggleGlobalSearch();
-      }
-    };
-
-    window.clearMainSearch = function(event) {
-      if(event) { event.preventDefault(); event.stopPropagation(); }
-      document.getElementById("mainSearchInput").value = "";
-      document.getElementById("mainSearchClearBtn").style.display = "none";
-      const resultsDiv = document.getElementById("globalSearchResults");
-      resultsDiv.innerHTML = "";
-      resultsDiv.style.display = "none";
-      document.getElementById("mainSearchInput").focus();
-    };
-
-    window.closeDetailView = function() {
-      document.getElementById("detailOverlay").classList.remove("active");
-    };
-
-    window.toggleCustomDropdown = function(dropdownId) {
-      document.querySelectorAll(".custom-dropdown-menu").forEach(menu => {
-        if(menu.id !== dropdownId) menu.classList.remove("active");
-      });
-      const menu = document.getElementById(dropdownId);
-      menu.classList.toggle("active");
-      if(menu.classList.contains("active")) {
-        menu.querySelector("input").focus();
-      }
-    };
-
-    window.selectCustomOption = function(type, value, label) {
-      document.getElementById(type + "Filter").value = value;
-      document.getElementById(type + "SelectLabel").textContent = label;
-      document.getElementById(type + "Dropdown").classList.remove("active");
-      const options = document.getElementById(type + "OptionsList").children;
-      for(let opt of options) {
-        if(opt.textContent === label) opt.classList.add("selected");
-        else opt.classList.remove("selected");
-      }
-      window.applyGlobalFilters();
-    };
-
-    window.filterCustomOptions = function(type) {
-      const inputElement = document.getElementById(type + "Search");
-      const input = inputElement.value.toLowerCase();
-      const clearBtn = document.getElementById(type + "ClearBtn");
-      if (input.length > 0) clearBtn.style.display = "flex";
-      else clearBtn.style.display = "none";
-      const options = document.getElementById(type + "OptionsList").getElementsByClassName("custom-option");
-      for (let i = 0; i < options.length; i++) {
-        const text = options[i].textContent.toLowerCase();
-        options[i].style.display = text.includes(input) ? "" : "none";
-      }
-    };
-
-    window.clearSearch = function(type, event) {
-      if(event) { event.preventDefault(); event.stopPropagation(); }
-      const inputElement = document.getElementById(type + "Search");
-      inputElement.value = "";
-      window.filterCustomOptions(type);
-      const defaultLabel = type === 'vessel' ? 'All Vessels' : 'All Ports';
-      document.getElementById(type + "Filter").value = "ALL";
-      document.getElementById(type + "SelectLabel").textContent = defaultLabel;
-      const options = document.getElementById(type + "OptionsList").children;
-      for(let opt of options) {
-        if(opt.textContent === defaultLabel) opt.classList.add("selected");
-        else opt.classList.remove("selected");
-      }
-      window.applyGlobalFilters();
-      inputElement.focus();
-    };
-
-    document.addEventListener("click", function(event) {
-      if (!event.target.closest(".custom-select-wrapper")) {
-        document.querySelectorAll(".custom-dropdown-menu").forEach(menu => menu.classList.remove("active"));
-      }
-      if (!event.target.closest(".title-dropdown-wrapper")) {
-        const menu = document.getElementById("titleDropdownMenu");
-        const wrapper = document.querySelector(".title-dropdown-wrapper");
-        if(menu && wrapper) {
-            menu.classList.remove("active");
-            wrapper.classList.remove("active");
-        }
-      }
-    });
-
-    window.populateFilterDropdowns = function() {
-      const allRows = window.getFilteredRows("ALL", "ALL", "ALL", "ALL", true);
-      const vsls = [...new Set(allRows.map(r => r.vsl))].filter(v => v && v !== "UNKNOWN").sort();
-      const pods = [...new Set(allRows.map(r => r.pod))].filter(p => p && p !== "UNKNOWN").sort();
-      const months = Object.keys(dataByMonth).sort((a, b) => {
-        const idxA = window.MONTH_ORDER.indexOf(a);
-        const idxB = window.MONTH_ORDER.indexOf(b);
-        return (idxA !== -1 && idxB !== -1) ? idxA - idxB : a.localeCompare(b);
-      });
-
-      const titleMenu = document.getElementById("titleDropdownMenu");
-      let titleHtml = `<div class="title-option ${activeMonth === 'ALL' ? 'selected' : ''}" onclick="window.selectTitleMonth('ALL', 'Dashboard', event)">All Months Overview</div>`;
-      months.forEach(m => {
-        titleHtml += `<div class="title-option ${activeMonth === m ? 'selected' : ''}" onclick="window.selectTitleMonth('${m}', '${m}', event)">${m}</div>`;
-      });
-      titleMenu.innerHTML = titleHtml;
-
-      const vslList = document.getElementById("vesselOptionsList");
-      let vslHtml = `<div class="custom-option ${activeVessel === 'ALL' ? 'selected' : ''}" onclick="window.selectCustomOption('vessel', 'ALL', 'All Vessels')">All Vessels</div>`;
-      vsls.forEach(v => {
-        const safeV = v.replace(/'/g, "\\'");
-        vslHtml += `<div class="custom-option ${activeVessel === v ? 'selected' : ''}" onclick="window.selectCustomOption('vessel', '${safeV}', '${safeV}')">${v}</div>`;
-      });
-      vslList.innerHTML = vslHtml;
-      document.getElementById("vesselFilter").value = vsls.includes(activeVessel) ? activeVessel : "ALL";
-      document.getElementById("vesselSelectLabel").textContent = (activeVessel === "ALL" || !vsls.includes(activeVessel)) ? "All Vessels" : activeVessel;
-
-      const podList = document.getElementById("podOptionsList");
-      let podHtml = `<div class="custom-option ${activePod === 'ALL' ? 'selected' : ''}" onclick="window.selectCustomOption('pod', 'ALL', 'All Ports')">All Ports</div>`;
-      pods.forEach(p => {
-        const safeP = p.replace(/'/g, "\\'");
-        podHtml += `<div class="custom-option ${activePod === p ? 'selected' : ''}" onclick="window.selectCustomOption('pod', '${safeP}', '${safeP}')">${p}</div>`;
-      });
-      podList.innerHTML = podHtml;
-      document.getElementById("podFilter").value = pods.includes(activePod) ? activePod : "ALL";
-      document.getElementById("podSelectLabel").textContent = (activePod === "ALL" || !pods.includes(activePod)) ? "All Ports" : activePod;
-    };
-
-    window.buildGlobalSearchIndex = function() {
-      const allRows = window.getFilteredRows("ALL", "ALL", "ALL", "ALL", true);
-      const uniqueParties = [...new Set(allRows.map(r => r.party))].filter(Boolean);
-      const uniqueVessels = [...new Set(allRows.map(r => r.vsl))].filter(Boolean);
-      const uniquePorts = [...new Set(allRows.map(r => r.pod))].filter(Boolean);
-      globalSearchIndex = [
-        ...uniqueParties.map(n => ({ name: n, type: 'Customer' })),
-        ...uniqueVessels.map(n => ({ name: n, type: 'Vessel' })),
-        ...uniquePorts.map(n => ({ name: n, type: 'Port' }))
-      ];
-    };
-
-    window.performGlobalSearch = function() {
-      const query = document.getElementById("mainSearchInput").value.toLowerCase();
-      const resultsDiv = document.getElementById("globalSearchResults");
-      const clearBtn = document.getElementById("mainSearchClearBtn");
-
-      if (query.length > 0) clearBtn.style.display = "flex";
-      else clearBtn.style.display = "none";
-
-      if (query.length < 2) {
-        resultsDiv.innerHTML = "";
-        resultsDiv.style.display = "none";
-        return;
-      }
-      const matches = globalSearchIndex.filter(item => item.name.toLowerCase().includes(query)).slice(0, 15);
-      resultsDiv.style.display = "block";
-      if (matches.length === 0) {
-        resultsDiv.innerHTML = `<div style="padding: 20px; text-align: center; color: var(--text-muted);">No results found.</div>`;
-        return;
-      }
-      let html = "";
-      matches.forEach(m => {
-        let typeClass = m.type.toLowerCase();
-        const safeName = m.name.replace(/'/g, "\\'");
-        html += `
-          <div class="search-result-item" onclick="window.openDetailView('${safeName}', '${m.type}')">
-            <span class="entity-name">${m.name}</span>
-            <span class="entity-type ${typeClass}">${m.type}</span>
-          </div>
-        `;
-      });
-      resultsDiv.innerHTML = html;
-    };
-
-    window.openDetailView = function(name, type) {
-      document.getElementById("globalSearchOverlay").classList.remove("active");
-      const overlay = document.getElementById("detailOverlay");
-      document.getElementById("detailNameTitle").textContent = name;
-      document.getElementById("detailTypeBadge").textContent = type;
-
-      const badge = document.getElementById("detailTypeBadge");
-      badge.style.color = type === 'Vessel' ? 'var(--purple)' : (type === 'Port' ? 'var(--orange)' : 'var(--accent-blue)');
-
-      const allRows = window.getFilteredRows("ALL", "ALL", "ALL", "ALL", true);
-      const matchedRows = allRows.filter(r => {
-        if(type === 'Customer') return r.party === name;
-        if(type === 'Vessel') return r.vsl === name;
-        if(type === 'Port') return r.pod === name;
-        return false;
-      });
-
-      let tBkgs = matchedRows.length, tCntrs = 0, tTeus = 0, tProfit = 0;
-      const breakdownMap = {};
-
-      matchedRows.forEach(r => {
-        tCntrs += r.cntrs; tTeus += r.teus; tProfit += r.margin;
-        let secEntity = "";
-        if(type === 'Customer') secEntity = r.vsl;
-        else if(type === 'Vessel') secEntity = r.party;
-        else if(type === 'Port') secEntity = r.party;
-        const bKey = r.month + "_" + secEntity;
-        if(!breakdownMap[bKey]) {
-          breakdownMap[bKey] = { month: r.month, sec: secEntity, teus: 0, profit: 0 };
-        }
-        breakdownMap[bKey].teus += r.teus;
-        breakdownMap[bKey].profit += r.margin;
-      });
-
-      globalDetMargin = tProfit;
-      globalDetCntrs = tCntrs;
-
-      document.getElementById("detBkgs").textContent = tBkgs.toLocaleString();
-      document.getElementById("detCntrs").textContent = Math.round(tCntrs).toLocaleString();
-      document.getElementById("detTeus").textContent = Math.round(tTeus).toLocaleString();
-
-      document.getElementById("detProfit").textContent = "$" + Math.round(tProfit).toLocaleString();
-      const yieldPerCntr = tCntrs > 0 ? Math.round(tProfit / tCntrs) : 0;
-      document.getElementById("detYield").textContent = `YIELD: $${yieldPerCntr.toLocaleString()} / CNTR`;
-
-      window.updateInrUI();
-
-      const breakdownArray = Object.values(breakdownMap).sort((a,b) => b.teus - a.teus);
-      const tableBody = document.getElementById("detailTableBody");
-      if(breakdownArray.length === 0) {
-        tableBody.innerHTML = `<tr><td colspan="4" style="text-align:center; color: var(--text-muted); padding: 20px;">No activity found</td></tr>`;
-      } else {
-        tableBody.innerHTML = breakdownArray.map(c => `
-          <tr>
-            <td>${c.month}</td>
-            <td style="color: var(--accent-blue);">${c.sec}</td>
-            <td style="color: var(--purple);">${Math.round(c.teus)}</td>
-            <td style="color: var(--green);">$${Math.round(c.profit).toLocaleString()}</td>
-          </tr>
-        `).join("");
-      }
-      overlay.classList.add("active");
-    };
-
-    window.getFilteredRows = function(month, vsl, pod, eqp, bypassEqp = false) {
-      let rows = [];
-      if (month === "ALL") {
-        Object.values(dataByMonth).forEach(mRows => rows = rows.concat(mRows));
-      } else {
-        rows = dataByMonth[month] || [];
-      }
-      if (vsl !== "ALL") rows = rows.filter(r => r.vsl === vsl);
-      if (pod !== "ALL") rows = rows.filter(r => r.pod === pod);
-      if (!bypassEqp && eqp !== "ALL") {
-        if (eqp === "20GP") rows = rows.filter(r => r.gp20 > 0);
-        if (eqp === "40HQ") rows = rows.filter(r => r.hq40 > 0);
-        if (eqp === "SPL") rows = rows.filter(r => r.spl > 0);
-      }
-      return rows;
-    };
-
-    window.applyGlobalFilters = function(skipSidebarDataUpdate = false) {
-      if(!skipSidebarDataUpdate) {
-        activeVessel = document.getElementById("vesselFilter").value;
-        activePod = document.getElementById("podFilter").value;
-        activeEqp = document.getElementById("eqpFilter").value;
-      }
-      window.updateKPIsAndTrends();
-      window.updateUnpickedUI();
-      window.renderTableData();
-      const chartContainer = document.getElementById("summaryChartContainer");
-      if (activeMonth === "ALL") {
-        chartContainer.style.display = "block";
-        window.renderLineChart();
-      } else {
-        chartContainer.style.display = "none";
-      }
-    };
-
-    window.updateUnpickedUI = function() {
-      const rows = window.getFilteredRows(activeMonth, activeVessel, activePod, activeEqp);
-      const unpickedList = document.getElementById("unpickedListBody");
-      const unpickedFoot = document.getElementById("unpickedListFoot");
-      const unpickedTotalLabel = document.getElementById("unpickedTotalCount");
-
-      let p20 = 0, p40 = 0, pSpl = 0, pTot = 0, pTeus = 0;
-      let u20 = 0, u40 = 0, uSpl = 0, uTot = 0, uTeus = 0;
-
-      rows.forEach(r => {
-        const rowTeus = r.teus > 0 ? r.teus : (r.gp20 + (r.hq40 * 2) + (r.spl * 2));
-        if (r.pickupStatus === "PICKED") {
-          p20 += r.gp20;
-          p40 += r.hq40;
-          pSpl += r.spl;
-          pTot += r.cntrs;
-          pTeus += rowTeus;
-        } else {
-          u20 += r.gp20;
-          u40 += r.hq40;
-          uSpl += r.spl;
-          uTot += r.cntrs;
-          uTeus += rowTeus;
-        }
-      });
-
-      const allTeus = pTeus + uTeus;
-      const all20 = p20 + u20;
-      const all40 = p40 + u40;
-      const allCntrs = pTot + uTot;
-
-      const pickedPct = allCntrs > 0 ? Math.round((pTot / allCntrs) * 100) : 0;
-      const unpickedPct = allCntrs > 0 ? (100 - pickedPct) : 0;
-
-      // Update Circular Percentage Rings
-      const circ = 119.38;
-      document.getElementById("pickedRingPct").textContent = pickedPct + "%";
-      document.getElementById("unpickedRingPct").textContent = unpickedPct + "%";
-      document.getElementById("pickedRingCircle").setAttribute("stroke-dashoffset", circ - (circ * pickedPct / 100));
-      document.getElementById("unpickedRingCircle").setAttribute("stroke-dashoffset", circ - (circ * unpickedPct / 100));
-
-      // Update Center Split Bar
-      const pSeg = document.getElementById("pickedSplitSeg");
-      const uSeg = document.getElementById("unpickedSplitSeg");
-      pSeg.style.width = (pickedPct > 0 ? Math.max(pickedPct, 12) : 0) + "%";
-      uSeg.style.width = (unpickedPct > 0 ? Math.max(unpickedPct, 12) : 0) + "%";
-      pSeg.textContent = pickedPct > 15 ? `${Math.round(pTot)} · ${pickedPct}%` : "";
-      uSeg.textContent = unpickedPct > 15 ? `${Math.round(uTot)} · ${unpickedPct}%` : "";
-
-      // Update Picked & Non-Picked Breakdown Numbers
-      document.getElementById("picked20Val").textContent = Math.round(p20).toLocaleString();
-      document.getElementById("picked40Val").textContent = Math.round(p40).toLocaleString();
-      document.getElementById("pickedSplVal").textContent = Math.round(pSpl).toLocaleString();
-      document.getElementById("pickedTotalVal").textContent = Math.round(pTot).toLocaleString();
-      document.getElementById("pickedTeusBadge").textContent = Math.round(pTeus).toLocaleString() + " TEUs";
-
-      document.getElementById("unpicked20Val").textContent = Math.round(u20).toLocaleString();
-      document.getElementById("unpicked40Val").textContent = Math.round(u40).toLocaleString();
-      document.getElementById("unpickedSplVal").textContent = Math.round(uSpl).toLocaleString();
-      document.getElementById("unpickedTotalBoxVal").textContent = Math.round(uTot).toLocaleString();
-      document.getElementById("unpickedTeusBadge").textContent = Math.round(uTeus).toLocaleString() + " TEUs";
-
-      unpickedTotalLabel.innerHTML = `<span style="color: var(--purple);">${Math.round(allTeus).toLocaleString()} TEUs</span> <span style="color: var(--text-muted);">(${Math.round(all20).toLocaleString()}*20 &amp; ${Math.round(all40).toLocaleString()}*40HC)</span>`;
-
-      let unpickedRows = rows.filter(r => r.pickupStatus !== "PICKED");
-
-      if (unpickedRows.length === 0) {
-        unpickedList.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--green); padding: 20px;">All containers picked!</td></tr>`;
-        unpickedFoot.innerHTML = "";
-        return;
-      }
-
-      const bkgMap = {};
-      unpickedRows.forEach((r, idx) => {
-         const safeBkg = r.booking || `ROW-${idx + 1}`;
-         const key = `${r.month}_${safeBkg}`;
-         const rowTeus = r.teus > 0 ? r.teus : (r.gp20 + (r.hq40 * 2) + (r.spl * 2));
-         if(!bkgMap[key]) {
-            bkgMap[key] = { bkg: safeBkg, party: r.party, gp20: 0, hq40: 0, spl: 0, cntrs: 0, teus: 0, status: r.pickupStatus };
-         }
-         bkgMap[key].gp20 += r.gp20;
-         bkgMap[key].hq40 += r.hq40;
-         bkgMap[key].spl += r.spl;
-         bkgMap[key].cntrs += r.cntrs;
-         bkgMap[key].teus += rowTeus;
-      });
-
-      const html = Object.values(bkgMap).map(b => {
-        const colorClass = b.status === "NOT PICKED" ? "color: var(--red);" : "color: var(--orange);";
-        return `
-        <tr>
-          <td style="color: var(--text-main); font-weight: 600;">${b.party}</td>
-          <td style="color: var(--accent-blue); font-weight: 600;">${b.bkg}</td>
-          <td style="${colorClass} font-size: 0.65rem; letter-spacing: 0.3px;">${b.status}</td>
-          <td style="color: var(--text-muted);">${b.gp20 || '-'}</td>
-          <td style="color: var(--orange);">${b.hq40 || '-'}</td>
-          <td style="color: var(--pink);">${b.spl || '-'}</td>
-          <td style="color: var(--text-main); font-weight: 700;">${Math.round(b.cntrs)}</td>
-          <td style="color: var(--purple); font-weight: 700;">${Math.round(b.teus)}</td>
-        </tr>
-      `}).join("");
-
-      unpickedList.innerHTML = html;
-      unpickedFoot.innerHTML = `
-        <tr>
-          <td style="color: var(--text-main); font-weight: 700;">TOTAL NON-PICKED</td>
-          <td></td>
-          <td style="text-align: center; color: var(--orange); font-size: 0.65rem;">${Object.keys(bkgMap).length} BKGS</td>
-          <td style="text-align: center; color: var(--accent-blue);">${Math.round(u20) || '-'}</td>
-          <td style="text-align: center; color: var(--orange);">${Math.round(u40) || '-'}</td>
-          <td style="text-align: center; color: var(--pink);">${Math.round(uSpl) || '-'}</td>
-          <td style="text-align: center; color: var(--text-main);">${Math.round(uTot)}</td>
-          <td style="text-align: center; color: var(--purple);">${Math.round(uTeus)}</td>
-        </tr>
-      `;
-    };
-
-    window.getTrendHTML = function(cur, prev, show) {
-      if (!show) return "";
-      if (prev === 0 && cur === 0) return `<span class="trend-badge neutral">0%</span>`;
-      if (prev === 0) return `<span class="trend-badge up">▲ 100%</span>`;
-      const pct = Math.round(((cur - prev) / prev) * 100);
-      if (pct > 0) return `<span class="trend-badge up">▲ ${pct}%</span>`;
-      if (pct < 0) return `<span class="trend-badge down">▼ ${Math.abs(pct)}%</span>`;
-      return `<span class="trend-badge neutral">0%</span>`;
-    };
-
-    window.updateKPIsAndTrends = function() {
-      const currentRows = window.getFilteredRows(activeMonth, activeVessel, activePod, activeEqp);
-
-      let curBkgs = currentRows.length;
-      let curCntrs = 0, curTeus = 0, curMargin = 0, cur20 = 0, cur40 = 0, curSpl = 0;
-
-      currentRows.forEach(r => {
-        curCntrs += r.cntrs; curTeus += r.teus; curMargin += r.margin;
-        cur20 += r.gp20; cur40 += r.hq40; curSpl += r.spl;
-      });
-
-      let prevBkgs = 0, prevCntrs = 0, prevTeus = 0, prevMargin = 0, prev20 = 0, prev40 = 0, prevSpl = 0;
-      let showTrend = false;
-
-      if (activeMonth !== "ALL") {
-        const availableMonths = window.MONTH_ORDER.filter(m => dataByMonth[m]);
-        const currIdx = availableMonths.indexOf(activeMonth);
-        if (currIdx > 0) {
-          const prevMonth = availableMonths[currIdx - 1];
-          const prevRows = window.getFilteredRows(prevMonth, activeVessel, activePod, activeEqp);
-          prevBkgs = prevRows.length;
-          prevRows.forEach(r => {
-            prevCntrs += r.cntrs; prevTeus += r.teus; prevMargin += r.margin;
-            prev20 += r.gp20; prev40 += r.hq40; prevSpl += r.spl;
-          });
-          showTrend = true;
-        }
-      }
-
-      document.getElementById("statCount").textContent = curBkgs.toLocaleString();
-      document.getElementById("statContainers").textContent = Math.round(curCntrs).toLocaleString();
-      document.getElementById("statVolume").textContent = Math.round(curTeus).toLocaleString();
-      document.getElementById("mixHeaderTeus").textContent = Math.round(curTeus).toLocaleString() + " TEUs";
-      document.getElementById("mixHeaderTitle").textContent = `CONTAINER MIX (${Math.round(curTeus)} TEUs / ${Math.round(curCntrs)} CNTRS)`;
-
-      // Update Container Mix Segmented Bar & Labels
-      const totalEqp = cur20 + cur40 + curSpl;
-      const pct20 = totalEqp > 0 ? Math.round((cur20 / totalEqp) * 100) : 0;
-      const pct40 = totalEqp > 0 ? Math.round((cur40 / totalEqp) * 100) : 0;
-      const pctSpl = totalEqp > 0 ? Math.max(0, 100 - pct20 - pct40) : 0;
-
-      const bar20 = document.getElementById("mixBar20");
-      const bar40 = document.getElementById("mixBar40");
-      const barSpl = document.getElementById("mixBarSpl");
-
-      bar20.style.width = (cur20 > 0 ? Math.max(pct20, 12) : 0) + "%";
-      bar40.style.width = (cur40 > 0 ? Math.max(pct40, 12) : 0) + "%";
-      barSpl.style.width = (curSpl > 0 ? Math.max(pctSpl, 8) : 0) + "%";
-
-      bar20.textContent = cur20 > 0 ? `${Math.round(cur20)} (~${pct20}%)` : "";
-      bar40.textContent = cur40 > 0 ? `${Math.round(cur40)}` : "";
-      barSpl.textContent = curSpl > 0 ? `${Math.round(curSpl)}` : "";
-
-      document.getElementById("stat20Label").textContent = `${Math.round(cur20).toLocaleString()} 20GP`;
-      document.getElementById("stat40Label").textContent = `${Math.round(cur40).toLocaleString()} × 40HQ/HC`;
-      document.getElementById("statSplLabel").textContent = `${Math.round(curSpl).toLocaleString()} SPL`;
-      document.getElementById("leg20Text").textContent = `${Math.round(cur20).toLocaleString()} × 20GP`;
-      document.getElementById("leg40Text").textContent = `${Math.round(cur40).toLocaleString()} × 40HQ/HC`;
-
-      globalCurMargin = curMargin;
-      globalCurCntrs = curCntrs;
-
-      document.getElementById("statMargin").textContent = "$" + Math.round(curMargin).toLocaleString();
-      const yieldPerCntr = curCntrs > 0 ? Math.round(curMargin / curCntrs) : 0;
-      document.getElementById("statYield").textContent = `YIELD: $${yieldPerCntr.toLocaleString()} / CNTR`;
-
-      window.updateInrUI();
-
-      document.getElementById("trendBkgs").innerHTML = window.getTrendHTML(curBkgs, prevBkgs, showTrend);
-      document.getElementById("trendCntrs").innerHTML = window.getTrendHTML(curCntrs, prevCntrs, showTrend);
-      document.getElementById("trendTeus").innerHTML = window.getTrendHTML(curTeus, prevTeus, showTrend);
-      document.getElementById("trendProfit").innerHTML = window.getTrendHTML(curMargin, prevMargin, showTrend);
-    };
-
-    window.setSortBy = function(s) {
-      sortBy = s;
-      document.getElementById("sort-teu").classList.toggle("active", s === "teu");
-      document.getElementById("sort-profit").classList.toggle("active", s === "profit");
-      window.renderTableData();
-    };
-
-    window.renderTableData = function() {
-      const groupBy = document.getElementById("groupBySelect").value;
-      const headerNameEl = document.getElementById("colHeaderName");
-
-      let typeLabel = "Customer";
-      if (groupBy === "party") { headerNameEl.textContent = "BOOKINGS BY CUSTOMER"; typeLabel = "Customer"; }
-      else if (groupBy === "pod") { headerNameEl.textContent = "BOOKINGS BY PORT"; typeLabel = "Port"; }
-      else if (groupBy === "vsl") { headerNameEl.textContent = "BOOKINGS BY VESSEL"; typeLabel = "Vessel"; }
-      else if (groupBy === "custType") { headerNameEl.textContent = "BOOKINGS BY TYPE"; typeLabel = "Customer"; }
-
-      const rows = window.getFilteredRows(activeMonth, activeVessel, activePod, activeEqp);
-      const aggregatedMap = {};
-
-      rows.forEach(item => {
-        let groupKey = item.party;
-        if (groupBy === "pod") groupKey = item.pod;
-        if (groupBy === "vsl") groupKey = item.vsl;
-        if (groupBy === "custType") groupKey = item.custType;
-
-        if (!aggregatedMap[groupKey]) {
-          aggregatedMap[groupKey] = { name: groupKey, bookings: 0, cntrs: 0, teus: 0, profit: 0 };
-        }
-        aggregatedMap[groupKey].bookings += 1;
-        aggregatedMap[groupKey].cntrs += item.cntrs;
-        aggregatedMap[groupKey].teus += item.teus;
-        aggregatedMap[groupKey].profit += item.margin;
-      });
-
-      const sortedArray = Object.values(aggregatedMap).sort((a, b) => {
-        return sortBy === "profit" ? (b.profit - a.profit) : (b.teus - a.teus);
-      });
-
-      const totalBkgs = rows.length;
-      document.getElementById("aggTotalBadge").textContent = `${totalBkgs.toLocaleString()} ${totalBkgs === 1 ? 'BOOKING' : 'BOOKINGS'}`;
-
-      const maxMetric = sortedArray.length > 0
-        ? Math.max(...sortedArray.map(c => sortBy === "profit" ? c.profit : c.teus), 1)
-        : 1;
-
-      const listHtml = sortedArray.map(c => {
-        const yieldVal = c.cntrs > 0 ? Math.round(c.profit / c.cntrs) : 0;
-        const metricVal = sortBy === "profit" ? c.profit : c.teus;
-        const barPct = Math.max(8, Math.round((metricVal / maxMetric) * 100));
-        const safeName = c.name.replace(/'/g, "\\'");
-        const clickAttr = (groupBy === "party" || groupBy === "pod" || groupBy === "vsl")
-          ? `onclick="window.openDetailView('${safeName}', '${typeLabel}')"`
-          : "";
-
-        return `
-        <div class="agg-row" ${clickAttr}>
-          <div class="agg-info">
-            <span class="agg-name">${c.name}</span>
-            <span class="agg-sub">${c.bookings} ${c.bookings === 1 ? 'Booking' : 'Bookings'} · ${Math.round(c.cntrs)} Cntrs · ${Math.round(c.teus)} TEUs</span>
-          </div>
-          <div class="agg-visual">
-            <div class="agg-bar-bg">
-              <div class="agg-bar-fill" style="width: ${barPct}%;"></div>
-            </div>
-          </div>
-          <div class="agg-right">
-            <span class="agg-earning">$${Math.round(c.profit).toLocaleString()}</span>
-            <span class="agg-yield">$${yieldVal.toLocaleString()}/c</span>
-          </div>
-        </div>`;
-      }).join("");
-
-      document.getElementById("customerTableBody").innerHTML = listHtml || `<div style="text-align:center; color: var(--text-muted); padding: 24px; font-size: 0.82rem;">No data available for this filter combination</div>`;
-    };
-
-    window.toggleTheme = function() {
-      document.documentElement.classList.toggle("light-mode");
-      document.body.classList.toggle("light-mode");
-      const isLight = document.body.classList.contains("light-mode");
-      localStorage.setItem("dashboardTheme", isLight ? "light" : "dark");
-
-      const metaTc = document.getElementById("metaThemeColor");
-      if(metaTc) metaTc.setAttribute("content", isLight ? "#e6eff8" : "#070a10");
-
-      const icon = document.getElementById("themeIcon");
-      if(isLight) {
-        icon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
-      } else {
-        icon.innerHTML = `<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
-      }
-      if(lineChartInstance) window.renderLineChart();
-    };
-
-    window.renderLineChart = function() {
-      if (activeMonth !== "ALL") return;
-
-      const isLight = document.body.classList.contains("light-mode");
-      const tickColor = isLight ? 'rgba(15,23,42,0.55)' : 'rgba(139,155,180,0.75)';
-      const gridColor = isLight ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.06)';
-      const pointBorderColor = isLight ? '#ffffff' : '#070a10';
-
-      const metric = document.getElementById("chartMetricSelect").value;
-      const labels = [];
-      const dataPoints = [];
-      const availableMonths = window.MONTH_ORDER.filter(m => dataByMonth[m]);
-
-      availableMonths.forEach(m => {
-        labels.push(m);
-        let sum = 0;
-        const mRows = window.getFilteredRows(m, activeVessel, activePod, activeEqp);
-        mRows.forEach(row => {
-          if (metric === 'teus') sum += row.teus;
-          else if (metric === 'profit') sum += row.margin;
-          else if (metric === 'cntrs') sum += row.cntrs;
-          else if (metric === 'bookings') sum += 1;
-          else if (metric === 'gp20') sum += row.gp20;
-          else if (metric === 'hq40') sum += row.hq40;
-          else if (metric === 'spl') sum += row.spl;
-        });
-        dataPoints.push(Math.round(sum));
-      });
-
-      const ctx = document.getElementById("lineChart").getContext("2d");
-      if (lineChartInstance) lineChartInstance.destroy();
-
-      let color = isLight ? "#0d9488" : "#00f5d4";
-      if (metric === 'profit') color = isLight ? "#16a34a" : "#10b981";
-      else if (metric === 'teus') color = isLight ? "#7c3aed" : "#c084fc";
-      else if (metric === 'cntrs') color = isLight ? "#2563eb" : "#38bdf8";
-      else if (metric === 'gp20') color = isLight ? "#2563eb" : "#38bdf8";
-      else if (metric === 'hq40') color = isLight ? "#ea580c" : "#f59e0b";
-      else if (metric === 'spl') color = isLight ? "#e11d48" : "#f43f5e";
-
-      lineChartInstance = new Chart(ctx, {
-        type: 'line',
-        data: {
-          labels: labels,
-          datasets: [{
-            label: metric.toUpperCase(),
-            data: dataPoints,
-            borderColor: color,
-            backgroundColor: color + '22',
-            borderWidth: 2,
-            pointBackgroundColor: color,
-            pointRadius: 3.5,
-            pointBorderColor: pointBorderColor,
-            pointBorderWidth: 1.5,
-            fill: true,
-            tension: 0.35
-          }]
-        },
-        options: {
-          responsive: true,
-          maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
-          scales: {
-            y: {
-              grid: { color: gridColor, drawBorder: false },
-              ticks: { color: tickColor, font: { size: 9.5, family: 'system-ui, -apple-system' } },
-              beginAtZero: true
-            },
-            x: {
-              grid: { display: false },
-              ticks: { color: tickColor, font: { size: 9.5, family: 'system-ui, -apple-system' } }
-            }
-          }
-        }
-      });
-    };
-
-    function initApp() {
-        const isLight = document.body.classList.contains("light-mode");
-        const icon = document.getElementById("themeIcon");
-        if(isLight && icon) {
-           icon.innerHTML = `<circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>`;
-        } else if (icon) {
-           icon.innerHTML = `<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
-        }
-
-        window.setupSwipeDots('mainEarningCard');
-        window.setupSwipeDots('detEarningCard');
-        window.fetchMasterSheet(false);
-    }
-
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initApp);
-    } else {
-        initApp();
-    }
-
-    document.addEventListener("visibilitychange", () => {
-        if (!document.hidden) window.fetchMasterSheet(true);
-    });
-  </script>
-</body>
-</html>
+            const vslName = vslIdx !== -1 ? String(r[vslIdx] || "UNKNOWN").trim().toUpperCase() : "
