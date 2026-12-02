@@ -92,7 +92,6 @@
       -webkit-font-smoothing: antialiased;
     }
     
-    /* Solid Seamless Background on HTML & Body removes the top status bar partition line */
     html, body {
       background-color: var(--bg-main);
       background-image: none;
@@ -340,7 +339,7 @@
     .stat-card { padding: 14px 15px; border-radius: var(--radius-main); }
     .stat-card.small-card { padding: 12px 11px; border-radius: var(--radius-main); }
     
-    .stat-card .label-row { display: flex; justify-content: space-between; align-items: center; }
+    .stat-card .label-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
     .stat-card .label { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.3px; font-weight: 700; }
     .stat-card.small-card .label { font-size: 0.55rem; letter-spacing: 1px; }
     
@@ -465,7 +464,7 @@
       font-variant-numeric: tabular-nums;
     }
 
-    /* SCROLLABLE FROSTY DATA TABLES - FOR NON-PICKED LIST ONLY */
+    /* SCROLLABLE FROSTY DATA TABLES - FOR CONTAINER STATUS LIST */
     .table-scroll-container {
       width: 100%; overflow-x: auto; overflow-y: hidden; 
       -webkit-overflow-scrolling: touch; border-radius: 12px; margin-top: 10px;
@@ -495,7 +494,7 @@
     }
     table.data-table th:nth-child(2), table.data-table td:nth-child(2) { width: 118px; text-align: left; }
     
-    /* NON-PICKED TABLE ALIGNMENT (8 Columns including TEUs) */
+    /* CONTAINER STATUS TABLE ALIGNMENT (8 Columns including TEUs) */
     table.unpicked-table th:nth-child(3), table.unpicked-table td:nth-child(3) { width: 155px; text-align: center; } 
     table.unpicked-table th:nth-child(4), table.unpicked-table td:nth-child(4) { width: 50px; text-align: center; } 
     table.unpicked-table th:nth-child(5), table.unpicked-table td:nth-child(5) { width: 50px; text-align: center; } 
@@ -873,12 +872,12 @@
     </div>
   </div>
 
-  <!-- FROSTY GLASS NON-PICKED CONTAINERS UI -->
+  <!-- FROSTY GLASS CONTAINER STATUS UI -->
   <div style="margin-bottom: 14px;">
     <div class="stat-card liquid-glass frosty-table-card" style="padding: 14px 13px;">
       <div class="label-row" style="padding: 0 2px;">
-        <div class="label">NON-PICKED CONTAINERS</div>
-        <div class="label" style="color: var(--orange); font-weight: 700; letter-spacing: 0.6px;" id="unpickedTotalCount">0 TEUs · 0 TOTAL</div>
+        <div class="label">CONTAINER STATUS</div>
+        <div class="label" style="color: var(--purple); font-weight: 700; letter-spacing: 0.4px; font-variant-numeric: tabular-nums;" id="unpickedTotalCount">0 TEUs (0*20 &amp; 0*40hc)</div>
       </div>
 
       <!-- FROSTED HUD PICKED VS NON-PICKED STRIP -->
@@ -1675,6 +1674,10 @@
         }
       });
 
+      const allTeus = pTeus + uTeus;
+      const all20 = p20 + u20;
+      const all40 = p40 + u40;
+
       document.getElementById("picked20Val").textContent = Math.round(p20).toLocaleString();
       document.getElementById("picked40Val").textContent = Math.round(p40).toLocaleString();
       document.getElementById("pickedSplVal").textContent = Math.round(pSpl).toLocaleString();
@@ -1686,20 +1689,18 @@
       document.getElementById("unpickedSplVal").textContent = Math.round(uSpl).toLocaleString();
       document.getElementById("unpickedTotalBoxVal").textContent = Math.round(uTot).toLocaleString();
       document.getElementById("unpickedTeusBadge").textContent = Math.round(uTeus).toLocaleString() + " TEUs";
+
+      unpickedTotalLabel.innerHTML = `<span style="color: var(--purple);">${Math.round(allTeus).toLocaleString()} TEUs</span> <span style="color: var(--text-muted);">(${Math.round(all20).toLocaleString()}*20 &amp; ${Math.round(all40).toLocaleString()}*40hc)</span>`;
       
       let unpickedRows = rows.filter(r => r.pickupStatus !== "PICKED");
 
       if (unpickedRows.length === 0) {
         unpickedList.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--green); padding: 20px;">All containers picked!</td></tr>`;
         unpickedFoot.innerHTML = "";
-        unpickedTotalLabel.textContent = "0 TEUs · 0 TOTAL";
         return;
       }
 
       const bkgMap = {};
-      let totalPendingCntrs = 0;
-      let totalPendingTeus = 0;
-
       unpickedRows.forEach((r, idx) => {
          const safeBkg = r.booking || `ROW-${idx + 1}`;
          const key = `${r.month}_${safeBkg}`;
@@ -1712,11 +1713,7 @@
          bkgMap[key].spl += r.spl;
          bkgMap[key].cntrs += r.cntrs;
          bkgMap[key].teus += rowTeus;
-         totalPendingCntrs += r.cntrs;
-         totalPendingTeus += rowTeus;
       });
-
-      unpickedTotalLabel.textContent = `${Math.round(totalPendingTeus)} TEUs · ${Math.round(totalPendingCntrs)} TOTAL`;
 
       const html = Object.values(bkgMap).map(b => {
         const colorClass = b.status === "NOT PICKED" ? "color: var(--red);" : "color: var(--orange);";
