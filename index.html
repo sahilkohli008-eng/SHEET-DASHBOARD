@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>Dashboard</title>
 
-  <meta name="theme-color" id="metaThemeColor" content="#000000" />
+  <meta name="theme-color" id="metaThemeColor" content="#070a10" />
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
@@ -19,70 +19,94 @@
 
   <style>
     :root {
-      /* Pitch-Black OLED Dark Mode */
-      --bg-main: #000000;
-      --text-main: #ffffff;
-      --text-muted: #8e98a8;
+      /* =========================================================
+         DARK MODE: CYBER HUD & NEON GLASS (Matches image_af7746)
+         ========================================================= */
+      --bg-main: #070a10;
+      --bg-gradient: radial-gradient(circle at 15% 15%, rgba(0, 245, 212, 0.08) 0%, transparent 45%),
+                     radial-gradient(circle at 85% 35%, rgba(168, 85, 247, 0.09) 0%, transparent 50%),
+                     radial-gradient(circle at 25% 75%, rgba(16, 185, 129, 0.06) 0%, transparent 45%);
+      --text-main: #f8fafc;
+      --text-muted: #8b9bb4;
 
-      /* Deep Frosted Glass Cards & Tables */
-      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.04) 100%);
-      --table-frost-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.11) 0%, rgba(255, 255, 255, 0.05) 100%);
-      --glass-border: 1px solid rgba(255, 255, 255, 0.14);
-      --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.18);
-      --glass-blur: blur(36px) saturate(210%);
-      --specular-line: linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 0.32) 50%, transparent 92%);
-      
-      --menu-bg: rgba(12, 14, 18, 0.92);
-      --input-bg: rgba(255, 255, 255, 0.06);
-      --input-border: rgba(255, 255, 255, 0.15);
-      --table-header-bg: rgba(255, 255, 255, 0.07);
-      --table-row-hover: rgba(255, 255, 255, 0.03);
-      --table-border: rgba(255, 255, 255, 0.09);
-      --overlay-bg: rgba(0, 0, 0, 0.85);
+      --glass-bg: linear-gradient(155deg, rgba(20, 28, 42, 0.78) 0%, rgba(11, 15, 24, 0.88) 100%);
+      --glass-sub-bg: rgba(255, 255, 255, 0.035);
+      --glass-border: 1px solid rgba(56, 189, 248, 0.22);
+      --glass-shadow: 0 0 24px rgba(0, 245, 212, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      --glass-blur: blur(26px) saturate(190%);
+      --hud-bracket-color: rgba(0, 245, 212, 0.55);
 
-      /* High-Contrast Telemetry Accents */
-      --accent: #00f5d4;      
-      --accent-blue: #38bdf8; 
-      --purple: #c084fc;      
+      --menu-bg: rgba(10, 14, 23, 0.96);
+      --input-bg: rgba(255, 255, 255, 0.05);
+      --input-border: rgba(56, 189, 248, 0.2);
+      --table-header-bg: rgba(255, 255, 255, 0.04);
+      --table-border: rgba(255, 255, 255, 0.07);
+      --overlay-bg: rgba(4, 7, 13, 0.85);
+
+      /* Telemetry Colors */
+      --accent: #00f5d4;
+      --accent-blue: #38bdf8;
+      --purple: #c084fc;
       --green: #10b981;
-      --orange: #fb923c;
+      --orange: #f59e0b;
       --pink: #f43f5e;
-      --red: #ef4444;
-      
-      --radius-main: 16px;
-      --radius-pill: 11px;
+      --red: #f87171;
+
+      /* Progress Bar Gradients */
+      --bar-20: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+      --bar-40: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+      --bar-spl: linear-gradient(90deg, #a855f7 0%, #c084fc 100%);
+      --bar-picked: linear-gradient(90deg, #10b981 0%, #34d399 100%);
+      --bar-unpicked: linear-gradient(90deg, #f59e0b 0%, #fb923c 100%);
+      --bar-cust: linear-gradient(90deg, #0284c7 0%, #22d3ee 100%);
+
+      --radius-main: 18px;
+      --radius-pill: 12px;
     }
 
-    /* SEAMLESS FROSTED LIGHT MODE (Zero Top Partition) */
+    /* =========================================================
+       LIGHT MODE: IRIDESCENT FROSTED GLASS (Matches image_af770c)
+       ========================================================= */
     html.light-mode,
     body.light-mode {
-      --bg-main: #f1f5f9;
+      --bg-main: #e6eff8;
+      --bg-gradient: radial-gradient(circle at 12% 18%, rgba(125, 211, 252, 0.55) 0%, transparent 48%),
+                     radial-gradient(circle at 88% 25%, rgba(216, 180, 254, 0.5) 0%, transparent 50%),
+                     radial-gradient(circle at 20% 65%, rgba(167, 243, 208, 0.45) 0%, transparent 50%),
+                     radial-gradient(circle at 85% 82%, rgba(251, 207, 232, 0.48) 0%, transparent 52%);
       --text-main: #0f172a;
-      --text-muted: #64748b;
-      
-      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
-      --table-frost-bg: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.78) 100%);
-      --glass-border: 1px solid rgba(15, 23, 42, 0.09);
-      --glass-shadow: inset 0 1px 1px rgba(255, 255, 255, 1);
-      --specular-line: linear-gradient(90deg, transparent 8%, rgba(255, 255, 255, 1) 50%, transparent 92%);
-      
-      --menu-bg: rgba(255, 255, 255, 0.94);
+      --text-muted: #475569;
+
+      --glass-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+      --glass-sub-bg: rgba(255, 255, 255, 0.55);
+      --glass-border: 1px solid rgba(255, 255, 255, 0.85);
+      --glass-shadow: 0 8px 28px rgba(15, 23, 42, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      --glass-blur: blur(28px) saturate(190%);
+      --hud-bracket-color: transparent;
+
+      --menu-bg: rgba(255, 255, 255, 0.95);
       --input-bg: rgba(15, 23, 42, 0.05);
       --input-border: rgba(15, 23, 42, 0.12);
-      --table-header-bg: rgba(15, 23, 42, 0.045);
-      --table-row-hover: rgba(15, 23, 42, 0.02);
-      --table-border: rgba(15, 23, 42, 0.08);
-      --overlay-bg: rgba(241, 245, 249, 0.85);
-      
-      --accent-blue: #0284c7;
-      --purple: #7c3aed;
-      --green: #059669;
+      --table-header-bg: rgba(255, 255, 255, 0.5);
+      --table-border: rgba(15, 23, 42, 0.07);
+      --overlay-bg: rgba(230, 239, 248, 0.85);
+
       --accent: #0d9488;
+      --accent-blue: #2563eb;
+      --purple: #7c3aed;
+      --green: #16a34a;
       --orange: #ea580c;
       --pink: #e11d48;
       --red: #dc2626;
+
+      --bar-20: linear-gradient(90deg, #2563eb 0%, #3b82f6 100%);
+      --bar-40: linear-gradient(90deg, #f97316 0%, #fb923c 100%);
+      --bar-spl: linear-gradient(90deg, #e11d48 0%, #f43f5e 100%);
+      --bar-picked: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+      --bar-unpicked: linear-gradient(90deg, #f97316 0%, #fb923c 100%);
+      --bar-cust: linear-gradient(90deg, #3b82f6 0%, #60a5fa 100%);
     }
-    
+
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -91,22 +115,28 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
       -webkit-font-smoothing: antialiased;
     }
-    
-    html, body {
+
+    html {
       background-color: var(--bg-main);
-      background-image: none;
       color: var(--text-main);
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     body {
+      background-color: var(--bg-main);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--text-main);
       padding: calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 28px);
-      min-height: 100vh; 
-      position: relative; 
+      min-height: 100vh;
+      position: relative;
       overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* Flat Frosted Glass Architecture */
+    /* =========================================================
+       CARD & HUD GLASS ARCHITECTURE
+       ========================================================= */
     .liquid-glass {
       position: relative;
       background: var(--glass-bg);
@@ -116,46 +146,42 @@
       box-shadow: var(--glass-shadow);
       border-radius: var(--radius-main);
       color: var(--text-main);
-      transition: border-color 0.2s ease, background 0.25s ease;
+      transition: border-color 0.2s ease, background 0.25s ease, box-shadow 0.25s ease;
     }
-    .liquid-glass::after {
-      content: "";
+
+    /* Cyber HUD Corner Brackets (Active in Dark Mode) */
+    .hud-frame {
+      position: relative;
+    }
+    .hud-corner {
       position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: var(--specular-line);
-      border-top-left-radius: var(--radius-main);
-      border-top-right-radius: var(--radius-main);
+      width: 10px;
+      height: 10px;
+      border-color: var(--hud-bracket-color);
+      border-style: solid;
       pointer-events: none;
+      z-index: 5;
     }
+    .hud-tl { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; border-top-left-radius: 6px; }
+    .hud-tr { top: -1px; right: -1px; border-width: 1.5px 1.5px 0 0; border-top-right-radius: 6px; }
+    .hud-bl { bottom: -1px; left: -1px; border-width: 0 0 1.5px 1.5px; border-bottom-left-radius: 6px; }
+    .hud-br { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; border-bottom-right-radius: 6px; }
+
     .liquid-pill { border-radius: var(--radius-pill) !important; }
-    .liquid-pill::after { display: none; }
 
-    /* Extra Frosty Surface for Tables */
-    .frosty-table-card {
-      background: var(--table-frost-bg) !important;
-      backdrop-filter: blur(42px) saturate(220%) !important;
-      -webkit-backdrop-filter: blur(42px) saturate(220%) !important;
-      border: var(--glass-border);
-      box-shadow: var(--glass-shadow);
-    }
-
-    /* Seamless Top Bar Header */
+    /* =========================================================
+       TOP HEADER BAR
+       ========================================================= */
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
       position: relative;
       z-index: 100;
-      background: transparent;
-      border: none;
-      box-shadow: none;
     }
     .header-left, .header-right { display: flex; align-items: center; gap: 8px; }
-    
+
     .menu-btn, button.icon-btn {
       background: var(--glass-bg);
       backdrop-filter: var(--glass-blur);
@@ -172,15 +198,20 @@
       justify-content: center;
       transition: all 0.15s ease;
     }
-    .menu-btn:active, button.icon-btn:active {
-      transform: scale(0.94);
-      border-color: var(--accent-blue);
+    .menu-btn:active, button.icon-btn:active { transform: scale(0.94); }
+
+    /* Active Cyan Glow on Theme Toggle Button in Dark Mode */
+    html:not(.light-mode) #themeToggleBtn {
+      border-color: rgba(0, 245, 212, 0.55);
+      box-shadow: 0 0 14px rgba(0, 245, 212, 0.25), inset 0 0 8px rgba(0, 245, 212, 0.12);
+      color: var(--accent);
     }
+
     .menu-btn svg, button.icon-btn svg { width: 18px; height: 18px; stroke: currentColor; }
     button.icon-btn svg { width: 16px; height: 16px; transform-origin: center; }
-    
+
     .title-dropdown-wrapper { position: relative; display: flex; align-items: center; gap: 6px; cursor: pointer; padding-left: 2px; }
-    h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.4px; margin: 0; text-transform: uppercase; color: var(--text-main); }
+    h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: -0.3px; margin: 0; text-transform: uppercase; color: var(--text-main); }
     .title-chevron { width: 15px; height: 15px; color: var(--accent-blue); transition: transform 0.2s; }
     .title-dropdown-wrapper.active .title-chevron { transform: rotate(180deg); }
 
@@ -188,7 +219,7 @@
       position: absolute; top: calc(100% + 8px); left: 0;
       background: var(--menu-bg); border: var(--glass-border); border-radius: var(--radius-main);
       backdrop-filter: blur(36px); -webkit-backdrop-filter: blur(36px);
-      width: 200px; max-height: 300px; overflow-y: auto;
+      width: 205px; max-height: 300px; overflow-y: auto;
       opacity: 0; visibility: hidden; transform: translateY(-6px);
       transition: all 0.18s cubic-bezier(0.2, 0.8, 0.2, 1);
       z-index: 1000;
@@ -199,11 +230,14 @@
       border-bottom: 1px solid var(--table-border); cursor: pointer; letter-spacing: 0.3px;
     }
     .title-option:last-child { border-bottom: none; }
-    .title-option.selected { color: var(--accent-blue); background: rgba(56, 189, 248, 0.1); }
+    .title-option.selected { color: var(--accent-blue); background: rgba(56, 189, 248, 0.12); }
 
     @keyframes spin { 100% { transform: rotate(360deg); } }
     .spinning { animation: spin 1s linear infinite; }
 
+    /* =========================================================
+       SIDEBAR & SEARCH OVERLAYS
+       ========================================================= */
     #overlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--overlay-bg);
       backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); z-index: 998;
@@ -220,19 +254,18 @@
       padding: calc(env(safe-area-inset-top) + 20px) 18px 20px; display: flex; flex-direction: column;
     }
     #sidebar.active { transform: translateX(0); }
-    
+
     .sidebar-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 24px; }
     .sidebar-title-group { display: flex; flex-direction: column; }
     .sidebar-title-group h2 { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; color: var(--text-main); margin: 0; }
-    
     .status { font-size: 0.68rem; color: var(--text-muted); font-weight: 500; margin-top: 4px; letter-spacing: 0.3px; }
-    
+
     .close-btn {
       background: var(--glass-bg); border: var(--glass-border); border-radius: var(--radius-pill);
       color: var(--text-main); cursor: pointer; width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; margin-top: -2px;
     }
     .close-btn svg { width: 16px; height: 16px; }
-    
+
     .sidebar-content { display: flex; flex-direction: column; gap: 16px; }
     .filter-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
     .filter-label { font-size: 0.62rem; text-transform: uppercase; color: var(--text-muted); font-weight: 700; letter-spacing: 1.2px; }
@@ -252,31 +285,28 @@
       padding: 10px 32px 10px 12px; color: var(--text-main); font-size: 14px; font-weight: 600;
       cursor: pointer; user-select: none;
     }
-
     .custom-dropdown-menu {
       display: none; flex-direction: column; position: absolute; top: calc(100% + 6px); left: 0; width: 100%;
-      background: var(--menu-bg); border: var(--glass-border); border-radius: var(--radius-main); 
+      background: var(--menu-bg); border: var(--glass-border); border-radius: var(--radius-main);
       z-index: 1000; overflow: hidden;
     }
     .custom-dropdown-menu.active { display: flex; }
-    
-    .search-input-wrapper { 
-      padding: 8px; border-bottom: 1px solid var(--table-border); background: var(--menu-bg); 
+
+    .search-input-wrapper {
+      padding: 8px; border-bottom: 1px solid var(--table-border); background: var(--menu-bg);
       position: relative; display: flex; align-items: center;
     }
     .search-input-wrapper input {
       width: 100%; background: var(--input-bg); border: 1px solid var(--input-border);
       border-radius: 8px; padding: 9px 32px 9px 12px; color: var(--text-main); font-size: 15px; outline: none;
     }
-    .search-input-wrapper input::placeholder { color: var(--text-muted); }
-    
     .clear-search-btn {
       position: absolute; right: 14px; background: rgba(128,128,128,0.2); border: none; border-radius: 50%;
       width: 22px; height: 22px; display: none; align-items: center; justify-content: center;
       cursor: pointer; color: var(--text-main); z-index: 10;
     }
     .clear-search-btn svg { width: 13px; height: 13px; }
-    
+
     .custom-options-list { max-height: 200px; overflow-y: auto; }
     .custom-option {
       padding: 11px 14px; font-size: 0.82rem; font-weight: 600; color: var(--text-main);
@@ -301,10 +331,8 @@
     .search-capsule input {
       flex: 1; background: transparent; border: none; color: var(--text-main); font-size: 16px; outline: none;
     }
-    .search-capsule input::placeholder { color: var(--text-muted); font-weight: 500; }
-    
     .clear-main-search-btn {
-      background: rgba(128,128,128,0.2); color: var(--text-main); border: none; 
+      background: rgba(128,128,128,0.2); color: var(--text-main); border: none;
       width: 24px; height: 24px; border-radius: 50%; display: none; align-items: center; justify-content: center;
       cursor: pointer; z-index: 10;
     }
@@ -323,8 +351,12 @@
     .entity-type.port { color: var(--orange); }
     .entity-type.vessel { color: var(--purple); }
 
+    /* =========================================================
+       DETAIL OVERLAY PAGE
+       ========================================================= */
     #detailOverlay {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: var(--bg-main);
+      background-image: var(--bg-gradient);
       z-index: 3000; transform: translateY(100%); transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
       overflow-y: auto; padding: calc(env(safe-area-inset-top) + 14px) 14px calc(env(safe-area-inset-bottom) + 30px);
     }
@@ -333,22 +365,68 @@
     .detail-titles h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; color: var(--text-main); line-height: 1.15; margin-bottom: 5px;}
     .detail-titles .badge { display: inline-block; font-size: 0.58rem; font-weight: 700; padding: 3px 7px; border-radius: 4px; border: var(--glass-border); color: var(--accent-blue); text-transform: uppercase; letter-spacing: 1.2px;}
 
-    /* Flat Futuristic Grid System */
-    .card-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 8px; }
-    .card-row-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 8px; }
+    /* =========================================================
+       SECTION 1: SUMMARY KPIs (BOOKINGS RING + EARNING CARD)
+       ========================================================= */
+    .section-kicker {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding-left: 2px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    html.light-mode .section-kicker { display: none; }
+
+    .card-row-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
     .stat-card { padding: 14px 15px; border-radius: var(--radius-main); }
-    .stat-card.small-card { padding: 12px 11px; border-radius: var(--radius-main); }
-    
-    .stat-card .label-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-    .stat-card .label { font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.3px; font-weight: 700; }
-    .stat-card.small-card .label { font-size: 0.55rem; letter-spacing: 1px; }
-    
+
+    .stat-card .label-row { display: flex; justify-content: space-between; align-items: center; gap: 4px; }
+    .stat-card .label { font-size: 0.62rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1.2px; font-weight: 700; }
+
+    .bookings-card-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 100%;
+    }
+    .bookings-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+    .bookings-val-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .radial-ring-box {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Earning Card Neon Top/Bottom Edge Glow in Dark Mode */
+    html:not(.light-mode) #mainEarningCard {
+      border-color: rgba(0, 245, 212, 0.45);
+      box-shadow: 0 0 22px rgba(0, 245, 212, 0.14), inset 0 1px 0 rgba(0, 245, 212, 0.4);
+    }
+
     .live-rate-text {
-      font-size: 0.68rem; color: var(--text-main); font-weight: 700; letter-spacing: 0.4px;
+      font-size: 0.72rem; color: var(--text-main); font-weight: 700; letter-spacing: 0.3px;
       font-variant-numeric: tabular-nums; display: flex; align-items: center; justify-content: flex-end;
     }
     .rate-val { display: flex; align-items: center; gap: 2px; transition: color 0.3s ease; }
-    
+
     @keyframes ratePulse {
       0% { opacity: 1; }
       50% { opacity: 0.5; }
@@ -361,30 +439,25 @@
     .animate-rate { animation: ratePulse 0.4s ease; }
 
     .trend-badge {
-      font-size: 0.56rem; padding: 2px 5px; border-radius: 4px; font-weight: 700; display: inline-flex; align-items: center;
+      font-size: 0.58rem; padding: 2px 6px; border-radius: 5px; font-weight: 700; display: inline-flex; align-items: center;
       background: rgba(128, 128, 128, 0.08); border: 1px solid var(--table-border); letter-spacing: 0.2px;
+      white-space: nowrap;
     }
-    .stat-card.small-card .trend-badge { font-size: 0.5rem; padding: 1px 4px; }
-    .trend-badge.up { color: var(--green); border-color: rgba(16, 185, 129, 0.25); background: rgba(16, 185, 129, 0.1); }
-    .trend-badge.down { color: var(--red); border-color: rgba(239, 68, 68, 0.25); background: rgba(239, 68, 68, 0.1); }
+    .trend-badge.up { color: var(--green); border-color: rgba(16, 185, 129, 0.3); background: rgba(16, 185, 129, 0.12); }
+    .trend-badge.down { color: var(--red); border-color: rgba(239, 68, 68, 0.3); background: rgba(239, 68, 68, 0.12); }
     .trend-badge.neutral { color: var(--text-muted); }
 
-    .stat-card .value { font-size: 1.55rem; font-weight: 700; margin-top: 7px; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; line-height: 1.05; }
-    .stat-card.small-card .value { font-size: 1.2rem; margin-top: 6px; }
-    
+    .stat-card .value { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.6px; font-variant-numeric: tabular-nums; line-height: 1.05; }
     .stat-card .value.bkg-val { color: var(--accent-blue); }
     .stat-card .value.cntr-val { color: var(--text-main); }
     .stat-card .value.teu-val { color: var(--purple); }
-    .stat-card .value.margin-val { color: var(--accent); font-size: 1.5rem; }
-    .stat-card .value.gp-val { color: var(--accent-blue); }
-    .stat-card .value.hq-val { color: var(--orange); }
-    .stat-card .value.spl-val { color: var(--pink); }
-    .sub-value { font-size: 0.6rem; color: var(--text-muted); margin-top: 5px; font-weight: 600; letter-spacing: 0.6px; }
+    .stat-card .value.margin-val { color: var(--accent); font-size: 1.52rem; margin-top: 8px; }
+    .sub-value { font-size: 0.62rem; color: var(--text-muted); margin-top: 5px; font-weight: 600; letter-spacing: 0.5px; }
 
-    /* SWIPE & AUTO-SCROLL CSS */
-    .swipe-container { overflow: hidden; position: relative; padding: 0 !important; min-height: 98px; }
+    /* Swipe & Auto-Scroll Container */
+    .swipe-container { overflow: hidden; position: relative; padding: 0 !important; min-height: 102px; }
     .swipe-wrapper {
-      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; 
+      display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
       -ms-overflow-style: none; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; height: 100%;
     }
     .swipe-wrapper::-webkit-scrollbar { display: none; }
@@ -394,18 +467,211 @@
     .swipe-dots {
       display: flex; justify-content: center; gap: 4px; position: absolute; bottom: 10px; right: 13px;
     }
-    .swipe-dots .dot { width: 10px; height: 2px; border-radius: 2px; background: rgba(148, 163, 184, 0.35); transition: all 0.3s ease; }
+    .swipe-dots .dot { width: 10px; height: 2.5px; border-radius: 2px; background: rgba(148, 163, 184, 0.35); transition: all 0.3s ease; }
     .swipe-dots .dot.active { width: 16px; background: var(--accent); }
 
-    /* FROSTY HUD PICKED VS NON-PICKED SUMMARY BAR */
+    /* =========================================================
+       SECTION 2: UNIFIED CONTAINER MIX CARD
+       ========================================================= */
+    .mix-card {
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+    .mix-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .mix-title {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1.3px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .mix-header-right {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--purple);
+      font-variant-numeric: tabular-nums;
+    }
+    .mix-metrics-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 14px;
+    }
+    .mix-metric-block {
+      display: flex;
+      flex-direction: column;
+    }
+    .mix-metric-lbl {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+    .mix-metric-val-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mix-big-num {
+      font-size: 1.75rem;
+      font-weight: 700;
+      line-height: 1;
+      letter-spacing: -0.6px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Segmented Container Mix Progress Bar */
+    .mix-bar-track {
+      width: 100%;
+      height: 22px;
+      background: rgba(128, 128, 128, 0.14);
+      border-radius: 8px;
+      display: flex;
+      overflow: hidden;
+      padding: 2px;
+      gap: 2px;
+      border: 1px solid var(--table-border);
+    }
+    .mix-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #ffffff;
+      border-radius: 6px;
+      transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      white-space: nowrap;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+    .mix-seg-20 { background: var(--bar-20); }
+    .mix-seg-40 { background: var(--bar-40); }
+    .mix-seg-spl { background: var(--bar-spl); }
+
+    .mix-sub-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .mix-legend-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px solid var(--table-border);
+      font-size: 0.62rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.4px;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* =========================================================
+       SECTION 3: CONTAINER STATUS (RINGS + SPLIT BAR + TABLE)
+       ========================================================= */
+    .status-card {
+      padding: 15px 14px;
+      margin-bottom: 12px;
+    }
+    .status-visual-box {
+      margin-top: 12px;
+      padding: 12px 10px;
+      background: var(--glass-sub-bg);
+      border: 1px solid var(--table-border);
+      border-radius: 14px;
+    }
+    .status-rings-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .pct-ring-wrap {
+      position: relative;
+      width: 48px;
+      height: 48px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pct-ring-text {
+      position: absolute;
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-main);
+      font-variant-numeric: tabular-nums;
+    }
+    .status-center-bars {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .status-center-labels {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 0.6rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .status-split-track {
+      width: 100%;
+      height: 20px;
+      background: rgba(128, 128, 128, 0.14);
+      border-radius: 7px;
+      display: flex;
+      overflow: hidden;
+      padding: 2px;
+      gap: 2px;
+    }
+    .status-split-seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.66rem;
+      font-weight: 700;
+      color: #ffffff;
+      border-radius: 5px;
+      transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+      white-space: nowrap;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Picked vs Non-Picked 2-Column Numeric Breakdown */
     .pickup-minimal-bar {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      margin-top: 11px;
-      padding: 11px 10px 10px;
-      background: var(--table-header-bg);
-      border: 1px solid var(--table-border);
-      border-radius: 11px;
+      padding-top: 10px;
+      border-top: 1px solid var(--table-border);
       gap: 12px;
     }
     .pickup-minimal-col:first-child {
@@ -416,12 +682,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
     .pickup-minimal-status {
       font-size: 0.58rem;
       font-weight: 700;
-      letter-spacing: 1.1px;
+      letter-spacing: 1px;
       text-transform: uppercase;
       display: flex;
       align-items: center;
@@ -438,69 +704,50 @@
       font-weight: 700;
       color: var(--purple);
       font-variant-numeric: tabular-nums;
-      letter-spacing: 0.4px;
     }
     .pickup-minimal-stats {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      text-align: left;
     }
-    .pm-stat {
-      display: flex;
-      flex-direction: column;
-    }
-    .pm-lbl {
-      font-size: 0.5rem;
-      color: var(--text-muted);
-      font-weight: 700;
-      letter-spacing: 0.8px;
-      text-transform: uppercase;
-    }
-    .pm-val {
-      font-size: 0.85rem;
-      font-weight: 700;
-      margin-top: 2px;
-      font-variant-numeric: tabular-nums;
-    }
+    .pm-stat { display: flex; flex-direction: column; }
+    .pm-lbl { font-size: 0.5rem; color: var(--text-muted); font-weight: 700; letter-spacing: 0.7px; text-transform: uppercase; }
+    .pm-val { font-size: 0.86rem; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
 
-    /* SCROLLABLE FROSTY DATA TABLES - FOR CONTAINER STATUS LIST */
+    /* Non-Picked Detail Scrollable Table */
     .table-scroll-container {
-      width: 100%; overflow-x: auto; overflow-y: hidden; 
+      width: 100%; overflow-x: auto; overflow-y: hidden;
       -webkit-overflow-scrolling: touch; border-radius: 12px; margin-top: 10px;
       padding-bottom: 4px; transform: translate3d(0,0,0);
-      background: rgba(255, 255, 255, 0.02);
+      background: var(--glass-sub-bg);
       border: 1px solid var(--table-border);
     }
     .table-scroll-container::-webkit-scrollbar { height: 3px; width: 3px; }
     .table-scroll-container::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 4px; }
-    
+
     table.data-table {
       width: max-content; min-width: 100%; border-collapse: collapse; font-size: 0.8rem; table-layout: fixed;
     }
     table.data-table th {
       color: var(--text-muted); font-size: 0.56rem; text-transform: uppercase;
-      padding: 11px 10px; text-align: right; border-bottom: 1px solid var(--table-border);
+      padding: 10px 10px; text-align: right; border-bottom: 1px solid var(--table-border);
       font-weight: 700; letter-spacing: 1px; background: var(--table-header-bg);
     }
     table.data-table td {
-      padding: 11px 10px; border-bottom: 1px solid var(--table-border); text-align: right; font-weight: 600; vertical-align: middle;
+      padding: 10px 10px; border-bottom: 1px solid var(--table-border); text-align: right; font-weight: 600; vertical-align: middle;
       white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums;
     }
     table.data-table tr:last-child td { border-bottom: none; }
-    
     table.data-table th:first-child, table.data-table td:first-child {
       text-align: left; padding-left: 10px; color: var(--text-main); width: 175px;
     }
     table.data-table th:nth-child(2), table.data-table td:nth-child(2) { width: 118px; text-align: left; }
-    
-    /* CONTAINER STATUS TABLE ALIGNMENT (8 Columns including TEUs) */
-    table.unpicked-table th:nth-child(3), table.unpicked-table td:nth-child(3) { width: 155px; text-align: center; } 
-    table.unpicked-table th:nth-child(4), table.unpicked-table td:nth-child(4) { width: 50px; text-align: center; } 
-    table.unpicked-table th:nth-child(5), table.unpicked-table td:nth-child(5) { width: 50px; text-align: center; } 
-    table.unpicked-table th:nth-child(6), table.unpicked-table td:nth-child(6) { width: 50px; text-align: center; } 
-    table.unpicked-table th:nth-child(7), table.unpicked-table td:nth-child(7) { width: 58px; text-align: center; } 
-    table.unpicked-table th:nth-child(8), table.unpicked-table td:nth-child(8) { width: 58px; text-align: center; } 
+    table.unpicked-table th:nth-child(3), table.unpicked-table td:nth-child(3) { width: 155px; text-align: center; }
+    table.unpicked-table th:nth-child(4), table.unpicked-table td:nth-child(4) { width: 50px; text-align: center; }
+    table.unpicked-table th:nth-child(5), table.unpicked-table td:nth-child(5) { width: 50px; text-align: center; }
+    table.unpicked-table th:nth-child(6), table.unpicked-table td:nth-child(6) { width: 50px; text-align: center; }
+    table.unpicked-table th:nth-child(7), table.unpicked-table td:nth-child(7) { width: 58px; text-align: center; }
+    table.unpicked-table th:nth-child(8), table.unpicked-table td:nth-child(8) { width: 58px; text-align: center; }
 
     table.unpicked-table tfoot td {
       background: var(--table-header-bg);
@@ -508,111 +755,172 @@
       font-weight: 700;
       padding: 10px 10px;
       font-size: 0.75rem;
-      letter-spacing: 0.4px;
     }
 
-    /* FIXED MASTER CUSTOMER FROSTY TABLE CSS */
-    .customer-table-wrap {
-      width: 100%;
-      overflow: hidden;
-      padding-bottom: 4px;
-      border-radius: var(--radius-main);
-      margin-top: 10px;
-      margin-bottom: 20px;
-    }
-    table.cust-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 0.8rem;
-      table-layout: fixed;
-    }
-    table.cust-table th {
-      color: var(--text-muted);
-      font-size: 0.56rem;
-      text-transform: uppercase;
-      padding: 13px 6px 11px 6px;
-      text-align: right;
-      border-bottom: 1px solid var(--table-border);
-      font-weight: 700;
-      letter-spacing: 1px;
-      background: var(--table-header-bg);
-      white-space: nowrap;
-    }
-    table.cust-table td {
-      padding: 12px 6px;
-      border-bottom: 1px solid var(--table-border);
-      text-align: right;
-      font-weight: 600;
-      vertical-align: middle;
-      white-space: nowrap;
-      font-variant-numeric: tabular-nums;
-    }
-    table.cust-table tr:last-child td { border-bottom: none; }
-
-    table.cust-table th:nth-child(1),
-    table.cust-table td:nth-child(1) {
-      width: 38%;
-      text-align: left;
-      padding-left: 14px;
-      padding-right: 6px;
-      color: var(--text-main);
-      font-weight: 600;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    table.cust-table th:nth-child(2),
-    table.cust-table td:nth-child(2) { width: 12%; }
-    table.cust-table th:nth-child(3),
-    table.cust-table td:nth-child(3) { width: 13%; }
-    table.cust-table th:nth-child(4),
-    table.cust-table td:nth-child(4) { width: 13%; }
-    table.cust-table th:nth-child(5),
-    table.cust-table td:nth-child(5) {
-      width: 24%;
-      padding-right: 14px;
-      overflow: visible;
-    }
-
-    table.detail-cust-table th:nth-child(1),
-    table.detail-cust-table td:nth-child(1) { width: 22%; padding-left: 14px; }
-    table.detail-cust-table th:nth-child(2),
-    table.detail-cust-table td:nth-child(2) { width: 38%; text-align: left; overflow: hidden; text-overflow: ellipsis; }
-    table.detail-cust-table th:nth-child(3),
-    table.detail-cust-table td:nth-child(3) { width: 16%; }
-    table.detail-cust-table th:nth-child(4),
-    table.detail-cust-table td:nth-child(4) { width: 24%; padding-right: 14px; }
-
-    .cell-main { display: block; font-size: 0.84rem; font-weight: 700; line-height: 1.15; }
-    .cell-sub { display: block; font-size: 0.6rem; color: var(--text-muted); margin-top: 2px; font-weight: 500; }
-
-    .chart-container { padding: 15px; margin-bottom: 14px; border-radius: var(--radius-main); display: none; }
-    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .chart-title { font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); }
-    select.mini-select { padding: 6px 26px 6px 10px; font-size: 13px; width: auto; }
-    canvas { width: 100%; max-height: 200px; }
-
+    /* =========================================================
+       SECTION 4: CUSTOMER BOOKINGS AGGREGATION (PROGRESS BARS)
+       ========================================================= */
     .controls-bar { margin-bottom: 10px; }
     .controls-top-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .controls-top-row select { flex: 1; }
-    
+
     .switch-track {
       display: flex; background: var(--glass-bg); backdrop-filter: var(--glass-blur); -webkit-backdrop-filter: var(--glass-blur);
       border: var(--glass-border); border-radius: var(--radius-pill); padding: 2px;
     }
     .switch-btn {
       background: transparent; color: var(--text-muted); border: 1px solid transparent;
-      padding: 7px 13px; font-size: 0.74rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.18s ease; letter-spacing: 0.3px;
+      padding: 7px 13px; font-size: 0.74rem; font-weight: 600; border-radius: 8px; cursor: pointer; transition: all 0.18s ease;
     }
     .switch-btn.active {
       color: var(--accent-blue); background: rgba(56, 189, 248, 0.14);
       border: 1px solid rgba(56, 189, 248, 0.3);
     }
+
+    .agg-card {
+      padding: 15px 14px;
+      margin-bottom: 20px;
+    }
+    .agg-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--table-border);
+    }
+    .agg-title {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .agg-badge {
+      font-size: 0.62rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--glass-sub-bg);
+      border: 1px solid var(--table-border);
+      color: var(--text-main);
+    }
+
+    .agg-list {
+      display: flex;
+      flex-direction: column;
+    }
+    .agg-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 2px;
+      border-bottom: 1px solid var(--table-border);
+      cursor: pointer;
+    }
+    .agg-row:last-child { border-bottom: none; padding-bottom: 2px; }
+
+    .agg-info {
+      width: 44%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+    .agg-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .agg-sub {
+      font-size: 0.64rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .agg-visual {
+      width: 32%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .agg-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: rgba(128, 128, 128, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+      padding: 1.5px;
+    }
+    .agg-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--bar-cust);
+      transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    html:not(.light-mode) .agg-bar-fill {
+      box-shadow: 0 0 10px rgba(34, 211, 238, 0.45);
+    }
+
+    .agg-right {
+      width: 24%;
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      font-variant-numeric: tabular-nums;
+    }
+    .agg-earning {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.15;
+    }
+    .agg-yield {
+      font-size: 0.58rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    /* Detail Overlay 4-Column Table */
+    .customer-table-wrap {
+      width: 100%; overflow: hidden; padding-bottom: 4px; border-radius: var(--radius-main); margin-top: 10px; margin-bottom: 20px;
+    }
+    table.cust-table {
+      width: 100%; border-collapse: collapse; font-size: 0.8rem; table-layout: fixed;
+    }
+    table.cust-table th {
+      color: var(--text-muted); font-size: 0.56rem; text-transform: uppercase;
+      padding: 13px 6px 11px 6px; text-align: right; border-bottom: 1px solid var(--table-border);
+      font-weight: 700; letter-spacing: 1px; background: var(--table-header-bg);
+    }
+    table.cust-table td {
+      padding: 12px 6px; border-bottom: 1px solid var(--table-border); text-align: right;
+      font-weight: 600; vertical-align: middle; white-space: nowrap; font-variant-numeric: tabular-nums;
+    }
+    table.detail-cust-table th:nth-child(1), table.detail-cust-table td:nth-child(1) { width: 22%; padding-left: 14px; text-align: left; }
+    table.detail-cust-table th:nth-child(2), table.detail-cust-table td:nth-child(2) { width: 38%; text-align: left; overflow: hidden; text-overflow: ellipsis; }
+    table.detail-cust-table th:nth-child(3), table.detail-cust-table td:nth-child(3) { width: 16%; }
+    table.detail-cust-table th:nth-child(4), table.detail-cust-table td:nth-child(4) { width: 24%; padding-right: 14px; }
+
+    /* Chart Container */
+    .chart-container { padding: 15px; margin-bottom: 14px; border-radius: var(--radius-main); display: none; }
+    .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .chart-title { font-size: 0.64rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--text-muted); }
+    select.mini-select { padding: 6px 26px 6px 10px; font-size: 13px; width: auto; }
+    canvas { width: 100%; max-height: 200px; }
   </style>
   <script>
     if(localStorage.getItem("dashboardTheme") === "light") {
       document.documentElement.classList.add("light-mode");
       var metaTc = document.getElementById("metaThemeColor");
-      if(metaTc) metaTc.setAttribute("content", "#f1f5f9");
+      if(metaTc) metaTc.setAttribute("content", "#e6eff8");
     }
   </script>
 </head>
@@ -637,7 +945,7 @@
         </svg>
       </button>
     </div>
-    
+
     <div class="sidebar-content">
       <div class="filter-group" style="z-index: 100;">
         <label class="filter-label">Vessels</label>
@@ -720,24 +1028,24 @@
         </svg>
       </button>
     </div>
-    
+
     <div class="card-row-2">
       <div class="stat-card liquid-glass">
         <div class="label-row"><div class="label">BOOKINGS</div></div>
-        <div class="value bkg-val" id="detBkgs">--</div>
+        <div class="value bkg-val" id="detBkgs" style="margin-top: 8px;">--</div>
       </div>
       <div class="stat-card liquid-glass">
         <div class="label-row"><div class="label">CONTAINERS</div></div>
-        <div class="value cntr-val" id="detCntrs">--</div>
+        <div class="value cntr-val" id="detCntrs" style="margin-top: 8px;">--</div>
       </div>
     </div>
 
     <div class="card-row-2" style="margin-bottom: 18px;">
       <div class="stat-card liquid-glass">
         <div class="label-row"><div class="label">TOTAL TEUs</div></div>
-        <div class="value teu-val" id="detTeus">--</div>
+        <div class="value teu-val" id="detTeus" style="margin-top: 8px;">--</div>
       </div>
-      
+
       <div class="stat-card liquid-glass swipe-container" id="detEarningCard">
         <div class="swipe-wrapper">
           <div class="swipe-panel">
@@ -760,9 +1068,9 @@
         </div>
       </div>
     </div>
-    
+
     <div class="filter-label" style="margin-bottom: 6px;">Activity Breakdown</div>
-    <div class="customer-table-wrap liquid-glass frosty-table-card">
+    <div class="customer-table-wrap liquid-glass">
       <table class="cust-table detail-cust-table">
         <thead>
           <tr>
@@ -777,6 +1085,7 @@
     </div>
   </div>
 
+  <!-- HEADER -->
   <header>
     <div class="header-left">
       <button class="menu-btn" onclick="window.toggleSidebar()">
@@ -784,7 +1093,7 @@
           <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
         </svg>
       </button>
-      
+
       <div class="title-dropdown-wrapper" onclick="window.toggleTitleMenu()">
         <h1>Dashboard</h1>
         <svg class="title-chevron" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
@@ -795,7 +1104,7 @@
         </div>
       </div>
     </div>
-    
+
     <div class="header-right">
       <button class="icon-btn" onclick="window.toggleTheme()" id="themeToggleBtn">
         <svg id="themeIcon" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
@@ -817,39 +1126,36 @@
     </div>
   </header>
 
+  <!-- SECTION 1: SUMMARY KPIs (BOOKINGS WITH CONCENTRIC RING + EARNING) -->
+  <div class="section-kicker">SUMMARY KPIs</div>
   <div class="card-row-2">
-    <div class="stat-card liquid-glass">
-      <div class="label-row"><div class="label">BOOKINGS</div><div id="trendBkgs"></div></div>
-      <div class="value bkg-val" id="statCount">--</div>
+    <div class="stat-card liquid-glass hud-frame">
+      <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
+      <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
+      <div class="bookings-card-inner">
+        <div class="bookings-left">
+          <div class="label">BOOKINGS</div>
+          <div class="bookings-val-row">
+            <div class="value bkg-val" id="statCount">--</div>
+            <div id="trendBkgs"></div>
+          </div>
+        </div>
+        <div class="radial-ring-box">
+          <svg viewBox="0 0 64 64" width="56" height="56">
+            <circle cx="32" cy="32" r="25" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="4.5" />
+            <circle cx="32" cy="32" r="19" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="4" />
+            <circle cx="32" cy="32" r="13.5" fill="none" stroke="rgba(148,163,184,0.12)" stroke-width="3.5" />
+            <circle id="ringSeg1" cx="32" cy="32" r="25" fill="none" stroke="#38bdf8" stroke-width="4.5" stroke-dasharray="157" stroke-dashoffset="45" stroke-linecap="round" transform="rotate(-90 32 32)" />
+            <circle id="ringSeg2" cx="32" cy="32" r="19" fill="none" stroke="#10b981" stroke-width="4" stroke-dasharray="119" stroke-dashoffset="35" stroke-linecap="round" transform="rotate(25 32 32)" />
+            <circle id="ringSeg3" cx="32" cy="32" r="13.5" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-dasharray="85" stroke-dashoffset="28" stroke-linecap="round" transform="rotate(140 32 32)" />
+          </svg>
+        </div>
+      </div>
     </div>
-    <div class="stat-card liquid-glass">
-      <div class="label-row"><div class="label">CONTAINERS</div><div id="trendCntrs"></div></div>
-      <div class="value cntr-val" id="statContainers">--</div>
-    </div>
-  </div>
 
-  <div class="card-row-3">
-    <div class="stat-card small-card liquid-glass">
-      <div class="label-row"><div class="label">20GP</div><div id="trend20"></div></div>
-      <div class="value gp-val" id="stat20">--</div>
-    </div>
-    <div class="stat-card small-card liquid-glass">
-      <div class="label-row"><div class="label">40HQ</div><div id="trend40"></div></div>
-      <div class="value hq-val" id="stat40">--</div>
-    </div>
-    <div class="stat-card small-card liquid-glass">
-      <div class="label-row"><div class="label">SPL EQP</div><div id="trendSpl"></div></div>
-      <div class="value spl-val" id="statSpl">--</div>
-    </div>
-  </div>
-
-  <div class="card-row-2" style="margin-bottom: 14px;">
-    <div class="stat-card liquid-glass">
-      <div class="label-row"><div class="label">TOTAL TEUs</div><div id="trendTeus"></div></div>
-      <div class="value teu-val" id="statVolume">--</div>
-    </div>
-    
-    <div class="stat-card liquid-glass swipe-container" id="mainEarningCard">
+    <div class="stat-card liquid-glass swipe-container hud-frame" id="mainEarningCard">
+      <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
+      <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
       <div class="swipe-wrapper">
         <div class="swipe-panel">
           <div class="label-row"><div class="label">EARNING</div><div id="trendProfit"></div></div>
@@ -864,7 +1170,7 @@
               <span class="rate-val rate-neutral">94.86</span>
             </div>
           </div>
-          <div class="value margin-val" id="statMarginInr" style="font-size: 1.32rem;">--</div>
+          <div class="value margin-val" id="statMarginInr" style="font-size: 1.38rem;">--</div>
           <div class="sub-value" id="statYieldInr">--</div>
           <div class="swipe-dots"><span class="dot"></span><span class="dot active"></span></div>
         </div>
@@ -872,15 +1178,96 @@
     </div>
   </div>
 
-  <!-- FROSTY GLASS CONTAINER STATUS UI -->
-  <div style="margin-bottom: 14px;">
-    <div class="stat-card liquid-glass frosty-table-card" style="padding: 14px 13px;">
-      <div class="label-row" style="padding: 0 2px;">
-        <div class="label">CONTAINER STATUS</div>
-        <div class="label" style="color: var(--purple); font-weight: 700; letter-spacing: 0.4px; font-variant-numeric: tabular-nums;" id="unpickedTotalCount">0 TEUs (0*20 &amp; 0*40hc)</div>
+  <!-- SECTION 2: UNIFIED CONTAINER MIX CARD -->
+  <div class="stat-card liquid-glass mix-card hud-frame">
+    <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
+    <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
+
+    <div class="mix-header">
+      <span class="mix-title" id="mixHeaderTitle">CONTAINER MIX</span>
+      <span class="mix-header-right" id="mixHeaderTeus">-- TEUs</span>
+    </div>
+
+    <div class="mix-metrics-row">
+      <div class="mix-metric-block">
+        <span class="mix-metric-lbl">Total TEUs</span>
+        <div class="mix-metric-val-row">
+          <span class="mix-big-num" style="color: var(--purple);" id="statVolume">--</span>
+          <span id="trendTeus"></span>
+        </div>
       </div>
 
-      <!-- FROSTED HUD PICKED VS NON-PICKED STRIP -->
+      <div class="mix-metric-block" style="align-items: flex-end;">
+        <span class="mix-metric-lbl">Containers</span>
+        <div class="mix-metric-val-row">
+          <span class="mix-big-num" style="color: var(--orange);" id="statContainers">--</span>
+          <span id="trendCntrs"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Segmented Multi-Color Equipment Bar -->
+    <div class="mix-bar-track">
+      <div class="mix-seg mix-seg-20" id="mixBar20" style="width: 75%;">--</div>
+      <div class="mix-seg mix-seg-40" id="mixBar40" style="width: 20%;">--</div>
+      <div class="mix-seg mix-seg-spl" id="mixBarSpl" style="width: 5%;"></div>
+    </div>
+
+    <div class="mix-sub-labels">
+      <span style="color: var(--green);" id="stat20Label">-- 20GP</span>
+      <span style="color: var(--orange);" id="stat40Label">-- × 40HQ/HC</span>
+      <span style="color: var(--purple);" id="statSplLabel">-- SPL</span>
+    </div>
+
+    <div class="mix-legend-row">
+      <span class="legend-item"><span class="legend-dot" style="background: var(--green);"></span><span id="leg20Text">-- × 20GP</span></span>
+      <span class="legend-item"><span class="legend-dot" style="background: var(--orange);"></span><span id="leg40Text">-- × 40HQ/HC</span></span>
+      <span class="legend-item"><span class="legend-dot" style="background: var(--purple);"></span><span>SPL EQP</span></span>
+    </div>
+  </div>
+
+  <!-- SECTION 3: CONTAINER STATUS (RINGS + SPLIT BAR + PICKED/NON-PICKED + TABLE) -->
+  <div class="stat-card liquid-glass status-card hud-frame">
+    <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
+    <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
+
+    <div class="label-row" style="padding: 0 2px;">
+      <div class="label">CONTAINER STATUS</div>
+      <div class="label" style="color: var(--purple); font-weight: 700; letter-spacing: 0.4px; font-variant-numeric: tabular-nums;" id="unpickedTotalCount">0 TEUs (0*20 &amp; 0*40hc)</div>
+    </div>
+
+    <div class="status-visual-box">
+      <!-- Radial Rings & Dual-Color Split Bar -->
+      <div class="status-rings-row">
+        <div class="pct-ring-wrap">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="4.5" />
+            <circle id="pickedRingCircle" cx="24" cy="24" r="19" fill="none" stroke="#10b981" stroke-width="4.5" stroke-dasharray="119.38" stroke-dashoffset="60" stroke-linecap="round" transform="rotate(-90 24 24)" />
+          </svg>
+          <span class="pct-ring-text" id="pickedRingPct">0%</span>
+        </div>
+
+        <div class="status-center-bars">
+          <div class="status-center-labels">
+            <span style="color: var(--green);">PICKED</span>
+            <span style="color: var(--orange);">NON-PICKED</span>
+          </div>
+          <div class="status-split-track">
+            <div class="status-split-seg" id="pickedSplitSeg" style="width: 50%; background: var(--bar-picked);">--</div>
+            <div class="status-split-seg" id="unpickedSplitSeg" style="width: 50%; background: var(--bar-unpicked);">--</div>
+          </div>
+        </div>
+
+        <div class="pct-ring-wrap">
+          <svg viewBox="0 0 48 48" width="48" height="48">
+            <circle cx="24" cy="24" r="19" fill="none" stroke="rgba(148,163,184,0.2)" stroke-width="4.5" />
+            <circle id="unpickedRingCircle" cx="24" cy="24" r="19" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-dasharray="119.38" stroke-dashoffset="60" stroke-linecap="round" transform="rotate(-90 24 24)" />
+          </svg>
+          <span class="pct-ring-text" id="unpickedRingPct">0%</span>
+        </div>
+      </div>
+
+      <!-- 20GP / 40HC / SPL / TOTAL Breakdown -->
       <div class="pickup-minimal-bar">
         <div class="pickup-minimal-col">
           <div class="pickup-minimal-top">
@@ -936,31 +1323,35 @@
           </div>
         </div>
       </div>
-      
-      <div class="table-scroll-container">
-        <table class="data-table unpicked-table">
-          <thead>
-            <tr>
-              <th>Customer</th>
-              <th>Booking No.</th>
-              <th>Status</th>
-              <th>20</th>
-              <th>40</th>
-              <th>SPL</th>
-              <th>Total</th>
-              <th>TEUs</th>
-            </tr>
-          </thead>
-          <tbody id="unpickedListBody">
-            <tr><td colspan="8" style="text-align:center; padding: 20px; color: var(--text-muted);">Scanning...</td></tr>
-          </tbody>
-          <tfoot id="unpickedListFoot"></tfoot>
-        </table>
-      </div>
+    </div>
+
+    <!-- Non-Picked Containers Scrollable Table -->
+    <div class="table-scroll-container">
+      <table class="data-table unpicked-table">
+        <thead>
+          <tr>
+            <th>Customer</th>
+            <th>Booking No.</th>
+            <th>Status</th>
+            <th>20</th>
+            <th>40</th>
+            <th>SPL</th>
+            <th>Total</th>
+            <th>TEUs</th>
+          </tr>
+        </thead>
+        <tbody id="unpickedListBody">
+          <tr><td colspan="8" style="text-align:center; padding: 20px; color: var(--text-muted);">Scanning...</td></tr>
+        </tbody>
+        <tfoot id="unpickedListFoot"></tfoot>
+      </table>
     </div>
   </div>
 
-  <div id="summaryChartContainer" class="chart-container liquid-glass frosty-table-card">
+  <!-- MONTHLY TRENDS CHART -->
+  <div id="summaryChartContainer" class="chart-container liquid-glass hud-frame">
+    <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
+    <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
     <div class="chart-header">
       <div class="chart-title">Monthly Trends</div>
       <select id="chartMetricSelect" class="filter-select liquid-glass liquid-pill mini-select" onchange="window.renderLineChart()">
@@ -976,6 +1367,7 @@
     <canvas id="lineChart"></canvas>
   </div>
 
+  <!-- SECTION 4: CUSTOMER BOOKINGS AGGREGATION WITH PROGRESS BARS -->
   <div class="controls-bar">
     <div class="controls-top-row">
       <select class="filter-select liquid-glass liquid-pill" id="groupBySelect" onchange="window.renderTableData()">
@@ -991,19 +1383,16 @@
     </div>
   </div>
 
-  <div class="customer-table-wrap liquid-glass frosty-table-card" style="margin-bottom: 20px;">
-    <table class="cust-table">
-      <thead>
-        <tr>
-          <th id="colHeaderName">Customer</th>
-          <th>Bkgs</th>
-          <th>Cntrs</th>
-          <th>TEUs</th>
-          <th>Earning</th>
-        </tr>
-      </thead>
-      <tbody id="customerTableBody"></tbody>
-    </table>
+  <div class="stat-card liquid-glass agg-card hud-frame">
+    <span class="hud-corner hud-tl"></span><span class="hud-corner hud-tr"></span>
+    <span class="hud-corner hud-bl"></span><span class="hud-corner hud-br"></span>
+
+    <div class="agg-header">
+      <span class="agg-title" id="colHeaderName">BOOKINGS BY CUSTOMER</span>
+      <span class="agg-badge" id="aggTotalBadge">0 BOOKINGS</span>
+    </div>
+
+    <div class="agg-list" id="customerTableBody"></div>
   </div>
 
   <script>
@@ -1016,23 +1405,23 @@
     // 2. PWA BULLETPROOF GLOBAL NAMESPACE
     // =========================================================
     var dataByMonth = {};
-    var globalSearchIndex = []; 
+    var globalSearchIndex = [];
     var activeMonth = "ALL";
     var activeVessel = "ALL";
     var activePod = "ALL";
     var activeEqp = "ALL";
-    var sortBy = "teu"; 
+    var sortBy = "teu";
     var lineChartInstance = null;
-    
+
     var previousUsdToInrRate = 94.86;
     var liveUsdToInrRate = 94.86;
     var globalCurMargin = 0;
     var globalCurCntrs = 0;
     var globalDetMargin = 0;
     var globalDetCntrs = 0;
-    
+
     var isFetching = false;
-    var fetchTimeout = null; 
+    var fetchTimeout = null;
 
     window.MONTH_ORDER = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
 
@@ -1063,7 +1452,7 @@
 
     window.findExactCol = function(rawRows, exactNames) {
       for (let r = 0; r < Math.min(6, rawRows.length); r++) {
-        if (!rawRows[r]) continue; 
+        if (!rawRows[r]) continue;
         const rowArr = rawRows[r].map(h => String(h || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim().toLowerCase());
         for (let name of exactNames) {
           const idx = rowArr.indexOf(name);
@@ -1080,7 +1469,7 @@
       const rateElements = document.querySelectorAll('.rate-val');
       rateElements.forEach(el => {
         el.classList.remove('animate-rate');
-        void el.offsetWidth; 
+        void el.offsetWidth;
         el.classList.add('animate-rate');
       });
     };
@@ -1092,7 +1481,7 @@
         const data = await response.json();
         if (data && data.usd && data.usd.inr) fetchedRate = data.usd.inr;
       } catch (error) {}
-      
+
       if (!fetchedRate) {
         try {
           const response = await fetch('https://open.er-api.com/v6/latest/USD');
@@ -1108,7 +1497,6 @@
       }
     };
 
-    // SYNC MANUAL SWIPE DOTS
     window.setupSwipeDots = function(cardId) {
       const wrapper = document.querySelector(`#${cardId} .swipe-wrapper`);
       if(!wrapper) return;
@@ -1137,22 +1525,22 @@
     }, 10000);
 
     window.fetchMasterSheet = async function(isAuto = false) {
-      if (isAuto && isFetching) return; 
+      if (isAuto && isFetching) return;
       isFetching = true;
-      clearTimeout(fetchTimeout); 
+      clearTimeout(fetchTimeout);
 
       const statusEl = document.getElementById("lastUpdated");
       const refreshIcon = document.getElementById("refresh-icon");
-      
+
       if(!isAuto) {
         statusEl.textContent = "Fetching data...";
         if (refreshIcon) {
             refreshIcon.classList.remove("spinning");
-            void refreshIcon.offsetWidth; 
+            void refreshIcon.offsetWidth;
             refreshIcon.classList.add("spinning");
             setTimeout(() => { refreshIcon.classList.remove("spinning"); }, 1000);
         }
-        window.fetchLiveExchangeRate(); 
+        window.fetchLiveExchangeRate();
       }
 
       try {
@@ -1161,7 +1549,7 @@
         const liveUrl = APPS_SCRIPT_URL + "?_cb=" + new Date().getTime();
         const resp = await fetch(liveUrl, { redirect: "follow" });
         const text = await resp.text();
-        
+
         let rawJson;
         try {
           rawJson = JSON.parse(text);
@@ -1188,7 +1576,7 @@
               break;
             }
           }
-          
+
           const findColInFirst5Rows = (keywords, fallbackIdx) => {
             for (let r = 0; r < Math.min(5, rawRows.length); r++) {
               if (!rawRows[r]) continue;
@@ -1199,26 +1587,26 @@
             return fallbackIdx;
           };
 
-          const bookIdx     = findColInFirst5Rows(["booking", "bkg", "bl", "sr"], 0); 
-          const partyIdx    = findColInFirst5Rows(["party", "customer", "shipper", "forwarder", "client", "company", "name"], 1); 
-          const gp20Idx     = findColInFirst5Rows(["20gp", "20'", "20st", "20 dv"], 2); 
-          const hq40Idx     = findColInFirst5Rows(["40hq", "40hc", "40'", "40 hc"], 3); 
-          const splIdx      = findColInFirst5Rows(["spl", "special", "45", "flat", "open"], 4); 
-          const cntrIdx     = findColInFirst5Rows(["cntr", "container", "box", "total units", "units"], 5); 
-          const teuIdx      = findColInFirst5Rows(["teu", "vol", "qty", "volume"], 6); 
-          const podIdx      = findColInFirst5Rows(["pod", "port", "dest", "discharge"], 9); 
-          const marginIdx   = findColInFirst5Rows(["margin", "profit", "earning", "net"], 11); 
-          const vslIdx      = findColInFirst5Rows(["vsl", "vessel"], 12); 
-          const custTypeIdx = findColInFirst5Rows(["forwarder", "shipper", "cust type", "type", "customer type"], 15); 
-          
+          const bookIdx     = findColInFirst5Rows(["booking", "bkg", "bl", "sr"], 0);
+          const partyIdx    = findColInFirst5Rows(["party", "customer", "shipper", "forwarder", "client", "company", "name"], 1);
+          const gp20Idx     = findColInFirst5Rows(["20gp", "20'", "20st", "20 dv"], 2);
+          const hq40Idx     = findColInFirst5Rows(["40hq", "40hc", "40'", "40 hc"], 3);
+          const splIdx      = findColInFirst5Rows(["spl", "special", "45", "flat", "open"], 4);
+          const cntrIdx     = findColInFirst5Rows(["cntr", "container", "box", "total units", "units"], 5);
+          const teuIdx      = findColInFirst5Rows(["teu", "vol", "qty", "volume"], 6);
+          const podIdx      = findColInFirst5Rows(["pod", "port", "dest", "discharge"], 9);
+          const marginIdx   = findColInFirst5Rows(["margin", "profit", "earning", "net"], 11);
+          const vslIdx      = findColInFirst5Rows(["vsl", "vessel"], 12);
+          const custTypeIdx = findColInFirst5Rows(["forwarder", "shipper", "cust type", "type", "customer type"], 15);
+
           const allotIdx = window.findExactCol(rawRows, ["allotment status"]);
           const pickIdx = window.findExactCol(rawRows, ["pickup status"]);
 
           const normalizedRows = [];
           for (let i = headerRowIdx + 1; i < rawRows.length; i++) {
             const r = rawRows[i];
-            if (!r) continue; 
-            
+            if (!r) continue;
+
             const bookingVal = bookIdx !== -1 ? String(r[bookIdx] || "").trim() : "";
             const partyVal = partyIdx !== -1 ? String(r[partyIdx] || "").trim() : "";
 
@@ -1231,15 +1619,15 @@
             const cntrs = window.parseNum(r[cntrIdx], 0);
             const teus = window.parseNum(r[teuIdx], 0);
             const margin = window.parseNum(r[marginIdx], 0);
-            
+
             const vslName = vslIdx !== -1 ? String(r[vslIdx] || "UNKNOWN").trim().toUpperCase() : "UNKNOWN";
             const custTypeStr = custTypeIdx !== -1 ? String(r[custTypeIdx] || "UNKNOWN").trim().toUpperCase() : "UNKNOWN";
-            
-            let pickupStatus = "PICKED"; 
-            if (allotIdx !== -1 && pickIdx !== -1) { 
+
+            let pickupStatus = "PICKED";
+            if (allotIdx !== -1 && pickIdx !== -1) {
                 const isAllotted = window.isTruthy(r[allotIdx]);
                 const isPicked = window.isTruthy(r[pickIdx]);
-                
+
                 if (isAllotted && isPicked) {
                     pickupStatus = "PICKED";
                 } else if (isAllotted && !isPicked) {
@@ -1247,7 +1635,7 @@
                 } else if (!isAllotted && !isPicked) {
                     pickupStatus = "NOT PICKED";
                 } else if (!isAllotted && isPicked) {
-                    pickupStatus = "PICKED"; 
+                    pickupStatus = "PICKED";
                 }
             }
 
@@ -1298,7 +1686,7 @@
         isFetching = false;
         fetchTimeout = setTimeout(() => {
           if (!document.hidden) window.fetchMasterSheet(true);
-        }, 3000); 
+        }, 3000);
       }
     };
 
@@ -1315,10 +1703,10 @@
       }
 
       const rateText = `<span class="rate-val ${colorClass}">${liveUsdToInrRate.toFixed(2)} ${arrowHtml}</span>`;
-      
+
       const mainDisp = document.getElementById("mainExchangeRateDisp");
       if(mainDisp && mainDisp.innerHTML !== rateText) mainDisp.innerHTML = rateText;
-      
+
       const detDisp = document.getElementById("detExchangeRateDisp");
       if(detDisp && detDisp.innerHTML !== rateText) detDisp.innerHTML = rateText;
 
@@ -1374,7 +1762,7 @@
         document.getElementById("mainSearchClearBtn").style.display = "none";
         const resultsDiv = document.getElementById("globalSearchResults");
         resultsDiv.innerHTML = "";
-        resultsDiv.style.display = "none"; 
+        resultsDiv.style.display = "none";
         setTimeout(() => document.getElementById("mainSearchInput").focus(), 100);
       }
     };
@@ -1391,7 +1779,7 @@
       document.getElementById("mainSearchClearBtn").style.display = "none";
       const resultsDiv = document.getElementById("globalSearchResults");
       resultsDiv.innerHTML = "";
-      resultsDiv.style.display = "none"; 
+      resultsDiv.style.display = "none";
       document.getElementById("mainSearchInput").focus();
     };
 
@@ -1439,7 +1827,7 @@
       if(event) { event.preventDefault(); event.stopPropagation(); }
       const inputElement = document.getElementById(type + "Search");
       inputElement.value = "";
-      window.filterCustomOptions(type); 
+      window.filterCustomOptions(type);
       const defaultLabel = type === 'vessel' ? 'All Vessels' : 'All Ports';
       document.getElementById(type + "Filter").value = "ALL";
       document.getElementById(type + "SelectLabel").textContent = defaultLabel;
@@ -1520,10 +1908,10 @@
       const query = document.getElementById("mainSearchInput").value.toLowerCase();
       const resultsDiv = document.getElementById("globalSearchResults");
       const clearBtn = document.getElementById("mainSearchClearBtn");
-      
+
       if (query.length > 0) clearBtn.style.display = "flex";
       else clearBtn.style.display = "none";
-      
+
       if (query.length < 2) {
         resultsDiv.innerHTML = "";
         resultsDiv.style.display = "none";
@@ -1537,7 +1925,7 @@
       }
       let html = "";
       matches.forEach(m => {
-        let typeClass = m.type.toLowerCase(); 
+        let typeClass = m.type.toLowerCase();
         const safeName = m.name.replace(/'/g, "\\'");
         html += `
           <div class="search-result-item" onclick="window.openDetailView('${safeName}', '${m.type}')">
@@ -1554,7 +1942,7 @@
       const overlay = document.getElementById("detailOverlay");
       document.getElementById("detailNameTitle").textContent = name;
       document.getElementById("detailTypeBadge").textContent = type;
-      
+
       const badge = document.getElementById("detailTypeBadge");
       badge.style.color = type === 'Vessel' ? 'var(--purple)' : (type === 'Port' ? 'var(--orange)' : 'var(--accent-blue)');
 
@@ -1589,11 +1977,11 @@
       document.getElementById("detBkgs").textContent = tBkgs.toLocaleString();
       document.getElementById("detCntrs").textContent = Math.round(tCntrs).toLocaleString();
       document.getElementById("detTeus").textContent = Math.round(tTeus).toLocaleString();
-      
+
       document.getElementById("detProfit").textContent = "$" + Math.round(tProfit).toLocaleString();
       const yieldPerCntr = tCntrs > 0 ? Math.round(tProfit / tCntrs) : 0;
       document.getElementById("detYield").textContent = `YIELD: $${yieldPerCntr.toLocaleString()} / CNTR`;
-      
+
       window.updateInrUI();
 
       const breakdownArray = Object.values(breakdownMap).sort((a,b) => b.teus - a.teus);
@@ -1632,8 +2020,8 @@
 
     window.applyGlobalFilters = function(skipSidebarDataUpdate = false) {
       if(!skipSidebarDataUpdate) {
-        activeVessel = document.getElementById("vesselFilter").value; 
-        activePod = document.getElementById("podFilter").value;       
+        activeVessel = document.getElementById("vesselFilter").value;
+        activePod = document.getElementById("podFilter").value;
         activeEqp = document.getElementById("eqpFilter").value;
       }
       window.updateKPIsAndTrends();
@@ -1647,7 +2035,7 @@
         chartContainer.style.display = "none";
       }
     };
-    
+
     window.updateUnpickedUI = function() {
       const rows = window.getFilteredRows(activeMonth, activeVessel, activePod, activeEqp);
       const unpickedList = document.getElementById("unpickedListBody");
@@ -1677,7 +2065,27 @@
       const allTeus = pTeus + uTeus;
       const all20 = p20 + u20;
       const all40 = p40 + u40;
+      const allCntrs = pTot + uTot;
 
+      const pickedPct = allCntrs > 0 ? Math.round((pTot / allCntrs) * 100) : 0;
+      const unpickedPct = allCntrs > 0 ? (100 - pickedPct) : 0;
+
+      // Update Circular Percentage Rings
+      const circ = 119.38;
+      document.getElementById("pickedRingPct").textContent = pickedPct + "%";
+      document.getElementById("unpickedRingPct").textContent = unpickedPct + "%";
+      document.getElementById("pickedRingCircle").setAttribute("stroke-dashoffset", circ - (circ * pickedPct / 100));
+      document.getElementById("unpickedRingCircle").setAttribute("stroke-dashoffset", circ - (circ * unpickedPct / 100));
+
+      // Update Center Split Bar
+      const pSeg = document.getElementById("pickedSplitSeg");
+      const uSeg = document.getElementById("unpickedSplitSeg");
+      pSeg.style.width = (pickedPct > 0 ? Math.max(pickedPct, 12) : 0) + "%";
+      uSeg.style.width = (unpickedPct > 0 ? Math.max(unpickedPct, 12) : 0) + "%";
+      pSeg.textContent = pickedPct > 15 ? `${Math.round(pTot)} · ${pickedPct}%` : "";
+      uSeg.textContent = unpickedPct > 15 ? `${Math.round(uTot)} · ${unpickedPct}%` : "";
+
+      // Update Picked & Non-Picked Breakdown Numbers
       document.getElementById("picked20Val").textContent = Math.round(p20).toLocaleString();
       document.getElementById("picked40Val").textContent = Math.round(p40).toLocaleString();
       document.getElementById("pickedSplVal").textContent = Math.round(pSpl).toLocaleString();
@@ -1690,8 +2098,8 @@
       document.getElementById("unpickedTotalBoxVal").textContent = Math.round(uTot).toLocaleString();
       document.getElementById("unpickedTeusBadge").textContent = Math.round(uTeus).toLocaleString() + " TEUs";
 
-      unpickedTotalLabel.innerHTML = `<span style="color: var(--purple);">${Math.round(allTeus).toLocaleString()} TEUs</span> <span style="color: var(--text-muted);">(${Math.round(all20).toLocaleString()}*20 &amp; ${Math.round(all40).toLocaleString()}*40hc)</span>`;
-      
+      unpickedTotalLabel.innerHTML = `<span style="color: var(--purple);">${Math.round(allTeus).toLocaleString()} TEUs</span> <span style="color: var(--text-muted);">(${Math.round(all20).toLocaleString()}*20 &amp; ${Math.round(all40).toLocaleString()}*40HC)</span>`;
+
       let unpickedRows = rows.filter(r => r.pickupStatus !== "PICKED");
 
       if (unpickedRows.length === 0) {
@@ -1729,7 +2137,7 @@
           <td style="color: var(--purple); font-weight: 700;">${Math.round(b.teus)}</td>
         </tr>
       `}).join("");
-      
+
       unpickedList.innerHTML = html;
       unpickedFoot.innerHTML = `
         <tr>
@@ -1757,11 +2165,11 @@
 
     window.updateKPIsAndTrends = function() {
       const currentRows = window.getFilteredRows(activeMonth, activeVessel, activePod, activeEqp);
-      
+
       let curBkgs = currentRows.length;
       let curCntrs = 0, curTeus = 0, curMargin = 0, cur20 = 0, cur40 = 0, curSpl = 0;
-      
-      currentRows.forEach(r => { 
+
+      currentRows.forEach(r => {
         curCntrs += r.cntrs; curTeus += r.teus; curMargin += r.margin;
         cur20 += r.gp20; cur40 += r.hq40; curSpl += r.spl;
       });
@@ -1776,7 +2184,7 @@
           const prevMonth = availableMonths[currIdx - 1];
           const prevRows = window.getFilteredRows(prevMonth, activeVessel, activePod, activeEqp);
           prevBkgs = prevRows.length;
-          prevRows.forEach(r => { 
+          prevRows.forEach(r => {
             prevCntrs += r.cntrs; prevTeus += r.teus; prevMargin += r.margin;
             prev20 += r.gp20; prev40 += r.hq40; prevSpl += r.spl;
           });
@@ -1786,25 +2194,45 @@
 
       document.getElementById("statCount").textContent = curBkgs.toLocaleString();
       document.getElementById("statContainers").textContent = Math.round(curCntrs).toLocaleString();
-      document.getElementById("stat20").textContent = Math.round(cur20).toLocaleString();
-      document.getElementById("stat40").textContent = Math.round(cur40).toLocaleString();
-      document.getElementById("statSpl").textContent = Math.round(curSpl).toLocaleString();
       document.getElementById("statVolume").textContent = Math.round(curTeus).toLocaleString();
-      
+      document.getElementById("mixHeaderTeus").textContent = Math.round(curTeus).toLocaleString() + " TEUs";
+      document.getElementById("mixHeaderTitle").textContent = `CONTAINER MIX (${Math.round(curTeus)} TEUs / ${Math.round(curCntrs)} CNTRS)`;
+
+      // Update Container Mix Segmented Bar & Labels
+      const totalEqp = cur20 + cur40 + curSpl;
+      const pct20 = totalEqp > 0 ? Math.round((cur20 / totalEqp) * 100) : 0;
+      const pct40 = totalEqp > 0 ? Math.round((cur40 / totalEqp) * 100) : 0;
+      const pctSpl = totalEqp > 0 ? Math.max(0, 100 - pct20 - pct40) : 0;
+
+      const bar20 = document.getElementById("mixBar20");
+      const bar40 = document.getElementById("mixBar40");
+      const barSpl = document.getElementById("mixBarSpl");
+
+      bar20.style.width = (cur20 > 0 ? Math.max(pct20, 12) : 0) + "%";
+      bar40.style.width = (cur40 > 0 ? Math.max(pct40, 12) : 0) + "%";
+      barSpl.style.width = (curSpl > 0 ? Math.max(pctSpl, 8) : 0) + "%";
+
+      bar20.textContent = cur20 > 0 ? `${Math.round(cur20)} (~${pct20}%)` : "";
+      bar40.textContent = cur40 > 0 ? `${Math.round(cur40)}` : "";
+      barSpl.textContent = curSpl > 0 ? `${Math.round(curSpl)}` : "";
+
+      document.getElementById("stat20Label").textContent = `${Math.round(cur20).toLocaleString()} 20GP`;
+      document.getElementById("stat40Label").textContent = `${Math.round(cur40).toLocaleString()} × 40HQ/HC`;
+      document.getElementById("statSplLabel").textContent = `${Math.round(curSpl).toLocaleString()} SPL`;
+      document.getElementById("leg20Text").textContent = `${Math.round(cur20).toLocaleString()} × 20GP`;
+      document.getElementById("leg40Text").textContent = `${Math.round(cur40).toLocaleString()} × 40HQ/HC`;
+
       globalCurMargin = curMargin;
       globalCurCntrs = curCntrs;
 
       document.getElementById("statMargin").textContent = "$" + Math.round(curMargin).toLocaleString();
       const yieldPerCntr = curCntrs > 0 ? Math.round(curMargin / curCntrs) : 0;
       document.getElementById("statYield").textContent = `YIELD: $${yieldPerCntr.toLocaleString()} / CNTR`;
-      
+
       window.updateInrUI();
 
       document.getElementById("trendBkgs").innerHTML = window.getTrendHTML(curBkgs, prevBkgs, showTrend);
       document.getElementById("trendCntrs").innerHTML = window.getTrendHTML(curCntrs, prevCntrs, showTrend);
-      document.getElementById("trend20").innerHTML = window.getTrendHTML(cur20, prev20, showTrend);
-      document.getElementById("trend40").innerHTML = window.getTrendHTML(cur40, prev40, showTrend);
-      document.getElementById("trendSpl").innerHTML = window.getTrendHTML(curSpl, prevSpl, showTrend);
       document.getElementById("trendTeus").innerHTML = window.getTrendHTML(curTeus, prevTeus, showTrend);
       document.getElementById("trendProfit").innerHTML = window.getTrendHTML(curMargin, prevMargin, showTrend);
     };
@@ -1820,10 +2248,11 @@
       const groupBy = document.getElementById("groupBySelect").value;
       const headerNameEl = document.getElementById("colHeaderName");
 
-      if (groupBy === "party") headerNameEl.textContent = "Customer";
-      else if (groupBy === "pod") headerNameEl.textContent = "Port";
-      else if (groupBy === "vsl") headerNameEl.textContent = "Vessel";
-      else if (groupBy === "custType") headerNameEl.textContent = "Customer Type";
+      let typeLabel = "Customer";
+      if (groupBy === "party") { headerNameEl.textContent = "BOOKINGS BY CUSTOMER"; typeLabel = "Customer"; }
+      else if (groupBy === "pod") { headerNameEl.textContent = "BOOKINGS BY PORT"; typeLabel = "Port"; }
+      else if (groupBy === "vsl") { headerNameEl.textContent = "BOOKINGS BY VESSEL"; typeLabel = "Vessel"; }
+      else if (groupBy === "custType") { headerNameEl.textContent = "BOOKINGS BY TYPE"; typeLabel = "Customer"; }
 
       const rows = window.getFilteredRows(activeMonth, activeVessel, activePod, activeEqp);
       const aggregatedMap = {};
@@ -1847,22 +2276,41 @@
         return sortBy === "profit" ? (b.profit - a.profit) : (b.teus - a.teus);
       });
 
-      const tableHtml = sortedArray.map(c => {
+      const totalBkgs = rows.length;
+      document.getElementById("aggTotalBadge").textContent = `${totalBkgs.toLocaleString()} ${totalBkgs === 1 ? 'BOOKING' : 'BOOKINGS'}`;
+
+      const maxMetric = sortedArray.length > 0
+        ? Math.max(...sortedArray.map(c => sortBy === "profit" ? c.profit : c.teus), 1)
+        : 1;
+
+      const listHtml = sortedArray.map(c => {
         const yieldVal = c.cntrs > 0 ? Math.round(c.profit / c.cntrs) : 0;
+        const metricVal = sortBy === "profit" ? c.profit : c.teus;
+        const barPct = Math.max(8, Math.round((metricVal / maxMetric) * 100));
+        const safeName = c.name.replace(/'/g, "\\'");
+        const clickAttr = (groupBy === "party" || groupBy === "pod" || groupBy === "vsl")
+          ? `onclick="window.openDetailView('${safeName}', '${typeLabel}')"`
+          : "";
+
         return `
-        <tr>
-          <td>${c.name}</td>
-          <td style="color: var(--accent-blue);">${c.bookings}</td>
-          <td style="color: var(--text-main);">${Math.round(c.cntrs)}</td>
-          <td style="color: var(--purple);">${Math.round(c.teus)}</td>
-          <td>
-            <span class="cell-main" style="color: var(--accent);">$${Math.round(c.profit).toLocaleString()}</span>
-            <span class="cell-sub">$${yieldVal.toLocaleString()}/c</span>
-          </td>
-        </tr>`;
+        <div class="agg-row" ${clickAttr}>
+          <div class="agg-info">
+            <span class="agg-name">${c.name}</span>
+            <span class="agg-sub">${c.bookings} ${c.bookings === 1 ? 'Booking' : 'Bookings'} · ${Math.round(c.cntrs)} Cntrs · ${Math.round(c.teus)} TEUs</span>
+          </div>
+          <div class="agg-visual">
+            <div class="agg-bar-bg">
+              <div class="agg-bar-fill" style="width: ${barPct}%;"></div>
+            </div>
+          </div>
+          <div class="agg-right">
+            <span class="agg-earning">$${Math.round(c.profit).toLocaleString()}</span>
+            <span class="agg-yield">$${yieldVal.toLocaleString()}/c</span>
+          </div>
+        </div>`;
       }).join("");
 
-      document.getElementById("customerTableBody").innerHTML = tableHtml || `<tr><td colspan="5" style="text-align:center; color: var(--text-muted); padding: 30px;">No data available for this filter combination</td></tr>`;
+      document.getElementById("customerTableBody").innerHTML = listHtml || `<div style="text-align:center; color: var(--text-muted); padding: 24px; font-size: 0.82rem;">No data available for this filter combination</div>`;
     };
 
     window.toggleTheme = function() {
@@ -1870,9 +2318,9 @@
       document.body.classList.toggle("light-mode");
       const isLight = document.body.classList.contains("light-mode");
       localStorage.setItem("dashboardTheme", isLight ? "light" : "dark");
-      
+
       const metaTc = document.getElementById("metaThemeColor");
-      if(metaTc) metaTc.setAttribute("content", isLight ? "#f1f5f9" : "#000000");
+      if(metaTc) metaTc.setAttribute("content", isLight ? "#e6eff8" : "#070a10");
 
       const icon = document.getElementById("themeIcon");
       if(isLight) {
@@ -1880,16 +2328,16 @@
       } else {
         icon.innerHTML = `<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
       }
-      if(lineChartInstance) window.renderLineChart(); 
+      if(lineChartInstance) window.renderLineChart();
     };
 
     window.renderLineChart = function() {
       if (activeMonth !== "ALL") return;
 
       const isLight = document.body.classList.contains("light-mode");
-      const tickColor = isLight ? 'rgba(15,23,42,0.55)' : 'rgba(142,152,168,0.7)';
+      const tickColor = isLight ? 'rgba(15,23,42,0.55)' : 'rgba(139,155,180,0.75)';
       const gridColor = isLight ? 'rgba(15,23,42,0.06)' : 'rgba(255,255,255,0.06)';
-      const pointBorderColor = isLight ? '#ffffff' : '#000000';
+      const pointBorderColor = isLight ? '#ffffff' : '#070a10';
 
       const metric = document.getElementById("chartMetricSelect").value;
       const labels = [];
@@ -1915,13 +2363,13 @@
       const ctx = document.getElementById("lineChart").getContext("2d");
       if (lineChartInstance) lineChartInstance.destroy();
 
-      let color = isLight ? "#0d9488" : "#00f5d4"; 
-      if (metric === 'profit') color = isLight ? "#059669" : "#10b981"; 
-      else if (metric === 'teus') color = isLight ? "#7c3aed" : "#c084fc"; 
-      else if (metric === 'cntrs') color = isLight ? "#0284c7" : "#38bdf8"; 
-      else if (metric === 'gp20') color = isLight ? "#0284c7" : "#38bdf8"; 
-      else if (metric === 'hq40') color = isLight ? "#ea580c" : "#fb923c"; 
-      else if (metric === 'spl') color = isLight ? "#e11d48" : "#f43f5e";  
+      let color = isLight ? "#0d9488" : "#00f5d4";
+      if (metric === 'profit') color = isLight ? "#16a34a" : "#10b981";
+      else if (metric === 'teus') color = isLight ? "#7c3aed" : "#c084fc";
+      else if (metric === 'cntrs') color = isLight ? "#2563eb" : "#38bdf8";
+      else if (metric === 'gp20') color = isLight ? "#2563eb" : "#38bdf8";
+      else if (metric === 'hq40') color = isLight ? "#ea580c" : "#f59e0b";
+      else if (metric === 'spl') color = isLight ? "#e11d48" : "#f43f5e";
 
       lineChartInstance = new Chart(ctx, {
         type: 'line',
@@ -1931,14 +2379,14 @@
             label: metric.toUpperCase(),
             data: dataPoints,
             borderColor: color,
-            backgroundColor: color + '20', 
+            backgroundColor: color + '22',
             borderWidth: 2,
             pointBackgroundColor: color,
             pointRadius: 3.5,
             pointBorderColor: pointBorderColor,
             pointBorderWidth: 1.5,
             fill: true,
-            tension: 0.35 
+            tension: 0.35
           }]
         },
         options: {
@@ -1946,14 +2394,14 @@
           maintainAspectRatio: false,
           plugins: { legend: { display: false } },
           scales: {
-            y: { 
-              grid: { color: gridColor, drawBorder: false }, 
-              ticks: { color: tickColor, font: { size: 9.5, family: 'system-ui, -apple-system' } }, 
-              beginAtZero: true 
+            y: {
+              grid: { color: gridColor, drawBorder: false },
+              ticks: { color: tickColor, font: { size: 9.5, family: 'system-ui, -apple-system' } },
+              beginAtZero: true
             },
-            x: { 
-              grid: { display: false }, 
-              ticks: { color: tickColor, font: { size: 9.5, family: 'system-ui, -apple-system' } } 
+            x: {
+              grid: { display: false },
+              ticks: { color: tickColor, font: { size: 9.5, family: 'system-ui, -apple-system' } }
             }
           }
         }
@@ -1968,20 +2416,20 @@
         } else if (icon) {
            icon.innerHTML = `<path d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>`;
         }
-        
+
         window.setupSwipeDots('mainEarningCard');
         window.setupSwipeDots('detEarningCard');
         window.fetchMasterSheet(false);
     }
-    
+
     if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', initApp);
     } else {
         initApp();
     }
-    
-    document.addEventListener("visibilitychange", () => { 
-        if (!document.hidden) window.fetchMasterSheet(true); 
+
+    document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) window.fetchMasterSheet(true);
     });
   </script>
 </body>
